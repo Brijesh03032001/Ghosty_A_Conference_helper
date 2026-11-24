@@ -11,12 +11,12 @@
 Built in a **24-hour AWS-sponsored hackathon** at Arizona State University using Kiro's spec-driven development workflow.
 **Frame:** Economics — The Transparency Guardrail.
 
-[![Watch Demo](https://img.shields.io/badge/YouTube-Watch%20Demo-red?style=for-the-badge&logo=youtube)](https://youtu.be/w4Mj_PnkQ2s)
-[![Expo](https://img.shields.io/badge/Expo-React%20Native-000020?style=flat&logo=expo&logoColor=white)](https://expo.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Supabase](https://img.shields.io/badge/Supabase-RLS-3ECF8E?style=flat&logo=supabase&logoColor=white)](https://supabase.com)
-[![Deepgram](https://img.shields.io/badge/Deepgram-streaming%20STT-13EF93?style=flat&logo=deepgram&logoColor=black)](https://deepgram.com)
-[![Claude](https://img.shields.io/badge/Claude-extraction%20%2B%20drafting-D97757?style=flat&logo=anthropic&logoColor=white)](https://anthropic.com)
+[![Watch Demo](https://img.shields.io/badge/Watch_Demo-C4302B?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/w4Mj_PnkQ2s)
+[![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Supabase](https://img.shields.io/badge/Supabase-1F7A52?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![Deepgram](https://img.shields.io/badge/Deepgram-0A5F46?style=for-the-badge&logo=deepgram&logoColor=white)](https://deepgram.com)
+[![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://anthropic.com)
 
 ---
 
