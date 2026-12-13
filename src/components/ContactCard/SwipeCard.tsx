@@ -47,10 +47,12 @@ export function SwipeCard({ contact, onConfirm, onRerecord, onOpenScore }: Swipe
 
       <Pressable onPress={() => onOpenScore?.(contact)} style={styles.scoreBlock}>
         <ValueScore score={contact.valueScore} breakdown={contact.valueBreakdown} compact />
-        <Text style={styles.salary}>
-          {formatMoney(contact.salaryBand.low)}-{formatMoney(contact.salaryBand.high)} median band ·{' '}
-          {contact.salaryBand.source}
-        </Text>
+        {contact.salaryBand ? (
+          <Text style={styles.salary}>
+            {formatMoney(contact.salaryBand.low)}-{formatMoney(contact.salaryBand.high)} band ·{' '}
+            {contact.salaryBand.source}
+          </Text>
+        ) : null}
       </Pressable>
 
       <View style={styles.chips}>

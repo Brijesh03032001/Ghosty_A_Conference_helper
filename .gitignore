@@ -12,3 +12,11 @@ SUBMISSION_ANSWERS.md
 .vscode/
 IMG_*.jpeg
 IMG_*.jpg
+
+# Appium drivers for E2E tests (npm run e2e:setup)
+.appium/
+e2e/logs/
+e2e/results/
+
+# macOS
+.DS_Store

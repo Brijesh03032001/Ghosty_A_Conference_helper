@@ -4,12 +4,19 @@ import { colors } from '../../theme/colors';
 import { ScoreFactor } from '../../types';
 
 interface ValueScoreProps {
+  /** Live score after aging. */
   score: number;
   breakdown: ScoreFactor[];
+  /** Score before aging; when it differs from `score`, an aging line is shown. */
+  baseScore?: number;
+  agingWeeks?: number;
   compact?: boolean;
 }
 
-export function ValueScore({ score, breakdown, compact = false }: ValueScoreProps) {
+export function ValueScore({ score, breakdown, baseScore, agingWeeks = 0, compact = false }: ValueScoreProps) {
+  const agingLoss = baseScore !== undefined ? Math.max(0, Number((baseScore - score).toFixed(1))) : 0;
+  const agingPercent = Math.round((1 - Math.pow(0.9, agingWeeks)) * 100);
+
   return (
     <View style={[styles.wrap, compact && styles.compact]}>
       <View style={styles.header}>
@@ -35,6 +42,21 @@ export function ValueScore({ score, breakdown, compact = false }: ValueScoreProp
               </View>
             );
           })}
+          {baseScore !== undefined && (
+            <View style={styles.row}>
+              <View style={styles.rowText}>
+                <Text style={[styles.factor, agingWeeks > 0 && styles.agingText]}>Relationship Aging</Text>
+                <Text style={styles.detail}>
+                  {agingWeeks > 0
+                    ? `${agingWeeks} week${agingWeeks === 1 ? '' : 's'} without action · −${agingPercent}% (10% per week)`
+                    : 'Acted on in the last week · no decay yet'}
+                </Text>
+              </View>
+              <Text style={[styles.points, agingWeeks > 0 && styles.agingText]}>
+                {agingLoss > 0 ? `−${agingLoss.toFixed(1)}` : '0.0'}
+              </Text>
+            </View>
+          )}
         </View>
       )}
     </View>
@@ -42,6 +64,9 @@ export function ValueScore({ score, breakdown, compact = false }: ValueScoreProp
 }
 
 const styles = StyleSheet.create({
+  agingText: {
+    color: colors.red
+  },
   wrap: {
     gap: 18
   },

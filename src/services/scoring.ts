@@ -1,14 +1,19 @@
-import { Contact, ExtractedContactCard, IntentTag, ScoreFactor } from '../types';
+/**
+ * Transparent Connection Value Score (1-10). See .kiro/steering/scoring-algorithm.md.
+ * Every factor is shown to the user with its points; nothing is hidden.
+ */
+
+import { CompanyTier, Contact, ExtractedContactCard, IntentTag, SalaryBand, ScoreFactor, Seniority } from '../types';
 
 const intentWeights: Record<IntentTag, number> = {
   recruiting: 2,
   mentor: 1.5,
-  collaborator: 1.15,
   amplifier: 1.2,
+  collaborator: 1.15,
   peer: 0.8
 };
 
-const seniorityWeights: Record<ExtractedContactCard['estimatedSeniority'], number> = {
+const seniorityWeights: Record<Seniority, number> = {
   junior: 0.8,
   mid: 1.4,
   senior: 2.2,
@@ -18,96 +23,108 @@ const seniorityWeights: Record<ExtractedContactCard['estimatedSeniority'], numbe
   unknown: 1
 };
 
-const companyTiers: Record<string, number> = {
-  aws: 2,
-  amazon: 2,
-  google: 2,
-  toptal: 1.6,
-  'ai cloud innovation center': 1.4,
-  stripe: 2,
-  openai: 2,
-  anthropic: 2,
-  microsoft: 1.9,
-  meta: 1.9
+const companyTierPoints: Record<CompanyTier, number> = {
+  big_tech: 2,
+  enterprise: 1.6,
+  growth: 1.4,
+  startup: 1.1,
+  nonprofit_or_academic: 1,
+  unknown: 0.7
 };
 
-export function getSalaryBand(role: string, company: string) {
-  const normalizedRole = role.toLowerCase();
-  const normalizedCompany = company.toLowerCase();
-  const companyMultiplier = companyTiers[normalizedCompany] ? 1.18 : 1;
+export const companyTierLabels: Record<CompanyTier, string> = {
+  big_tech: 'Big tech',
+  enterprise: 'Large company',
+  growth: 'Scale-up',
+  startup: 'Startup',
+  nonprofit_or_academic: 'Nonprofit / academic',
+  unknown: 'Unknown size'
+};
 
-  const base: [number, number] = normalizedRole.includes('vp')
-    ? [290000, 520000]
-    : normalizedRole.includes('pm') || normalizedRole.includes('product')
-      ? [210000, 285000]
-      : normalizedRole.includes('founder')
-        ? [140000, 350000]
-        : normalizedRole.includes('engineer')
-          ? [190000, 310000]
-          : [105000, 190000];
+const SALARY_SOURCE = 'Role-based estimate (not market data)';
 
+/** A rough US salary range for the contact's role, labelled as an estimate. */
+export function getSalaryBand(role: string, tier: CompanyTier): SalaryBand | null {
+  const normalized = role.toLowerCase();
+  if (!normalized.trim()) return null;
+
+  // First match wins, so more senior / more specific titles come first.
+  const bands: Array<[RegExp, [number, number]]> = [
+    [/\b(vp|vice president|chief|cto|ceo|cfo|coo|head of)\b/, [250000, 450000]],
+    [/\bdirector\b/, [200000, 330000]],
+    [/\b(product manager|pm|product lead|product owner)\b/, [140000, 240000]],
+    [/\bmanager\b/, [150000, 260000]],
+    [/\bfounder\b/, [100000, 300000]],
+    [/\b(engineer|engineering|developer|scientist|architect|swe|sre|devops)\b/, [120000, 230000]],
+    [/\b(designer|analyst|consultant)\b/, [90000, 170000]],
+    [/\b(recruiter|talent|sourcer)\b/, [70000, 140000]]
+  ];
+  const base: [number, number] = bands.find(([pattern]) => pattern.test(normalized))?.[1] ?? [55000, 110000];
+
+  const multiplier = tier === 'big_tech' ? 1.2 : tier === 'startup' || tier === 'nonprofit_or_academic' ? 0.85 : 1;
   return {
     role,
-    low: Math.round(base[0] * companyMultiplier),
-    high: Math.round(base[1] * companyMultiplier),
-    source: 'Demo salary band' as const
+    low: Math.round((base[0] * multiplier) / 1000) * 1000,
+    high: Math.round((base[1] * multiplier) / 1000) * 1000,
+    source: SALARY_SOURCE
   };
 }
 
+export interface ScoringContext {
+  careerGoal: string;
+  targetRoles: string[];
+}
+
 export function calculateConnectionValue(
-  extracted: ExtractedContactCard,
-  userContext: { careerGoal: string; targetRoles: string[] },
+  extracted: Pick<
+    ExtractedContactCard,
+    'company' | 'role' | 'estimatedSeniority' | 'companyTier' | 'intentTag' | 'contextSnippet'
+  >,
+  context: ScoringContext,
   createdAt = new Date().toISOString()
 ) {
-  const company = extracted.company ?? 'Unknown';
-  const role = extracted.role ?? 'Unknown role';
+  const company = extracted.company?.trim() || 'Unknown company';
+  const role = extracted.role?.trim() || 'Unknown role';
   const roleWeight = seniorityWeights[extracted.estimatedSeniority];
-  const companyTier = companyTiers[company.toLowerCase()] ?? (company === 'Unknown' ? 0.7 : 1.2);
+  const companyTier = companyTierPoints[extracted.companyTier];
   const intentWeight = intentWeights[extracted.intentTag];
-  const relevance = calculateRelevance(role, extracted.contextSnippet, userContext);
+  const relevance = calculateRelevance(role, extracted.contextSnippet, context);
   const recencyBonus = calculateRecencyBonus(createdAt);
 
-  const raw =
-    roleWeight * 1.05 +
-    companyTier * 1.05 +
-    intentWeight * 1.35 +
-    relevance * 1.2 +
-    recencyBonus;
+  const raw = roleWeight * 1.05 + companyTier * 1.05 + intentWeight * 1.35 + relevance * 1.2 + recencyBonus;
   const score = Math.min(10, Math.max(1, Number(raw.toFixed(1))));
 
   const valueBreakdown: ScoreFactor[] = [
     { label: 'Role Seniority', detail: role, value: round(roleWeight), max: 3 },
-    { label: 'Company Tier', detail: company, value: round(companyTier), max: 2 },
+    {
+      label: 'Company Tier',
+      detail: `${company} · ${companyTierLabels[extracted.companyTier]}`,
+      value: round(companyTier),
+      max: 2
+    },
     { label: 'Opportunity Type', detail: `#${extracted.intentTag}`, value: round(intentWeight), max: 2 },
-    { label: 'Career Relevance', detail: userContext.careerGoal, value: round(relevance), max: 2 },
-    { label: 'Recency Bonus', detail: 'Today', value: round(recencyBonus), max: 1 }
+    {
+      label: 'Career Relevance',
+      detail: context.careerGoal || 'Set a career goal in your profile',
+      value: round(relevance),
+      max: 2
+    },
+    { label: 'Recency Bonus', detail: 'Captured today', value: round(recencyBonus), max: 1 }
   ];
 
-  const salaryBand = getSalaryBand(role, company);
-  const medianSalary = (salaryBand.low + salaryBand.high) / 2;
-  const estimatedCareerValue = Math.round((medianSalary * (score / 10)) / 1000) * 1000;
+  const salaryBand = getSalaryBand(extracted.role ?? '', extracted.companyTier);
+  const estimatedCareerValue = salaryBand
+    ? Math.round((((salaryBand.low + salaryBand.high) / 2) * (score / 10)) / 1000) * 1000
+    : 0;
 
-  return {
-    score,
-    valueBreakdown,
-    salaryBand,
-    estimatedCareerValue
-  };
+  return { score, valueBreakdown, salaryBand, estimatedCareerValue };
 }
 
 export function rankFollowUps(contacts: Contact[]) {
-  const urgencyWeight = {
-    overdue: 1.4,
-    today: 1.25,
-    soon: 1.08,
-    later: 0.9
-  };
-
-  return [...contacts].sort((a, b) => {
-    const aRank = a.valueScore * urgencyWeight[a.urgency];
-    const bRank = b.valueScore * urgencyWeight[b.urgency];
-    return bRank - aRank;
-  });
+  const urgencyWeight = { overdue: 1.4, today: 1.25, soon: 1.08, later: 0.9 };
+  return [...contacts]
+    .filter((contact) => !contact.followedUpAt)
+    .sort((a, b) => b.valueScore * urgencyWeight[b.urgency] - a.valueScore * urgencyWeight[a.urgency]);
 }
 
 export function calculatePipelineValue(contacts: Contact[]) {
@@ -116,25 +133,19 @@ export function calculatePipelineValue(contacts: Contact[]) {
     .reduce((total, contact) => total + contact.estimatedCareerValue, 0);
 }
 
-function calculateRelevance(
-  role: string,
-  context: string,
-  userContext: { careerGoal: string; targetRoles: string[] }
-) {
+function calculateRelevance(role: string, context: string, scoring: ScoringContext) {
   const haystack = `${role} ${context}`.toLowerCase();
-  const directRoleMatch = userContext.targetRoles.some((target) =>
-    haystack.includes(target.toLowerCase())
-  );
-  const careerWords = userContext.careerGoal.toLowerCase().split(/\W+/).filter(Boolean);
+  const directRoleMatch = scoring.targetRoles.some((target) => target.trim() && haystack.includes(target.toLowerCase()));
+  const careerWords = scoring.careerGoal
+    .toLowerCase()
+    .split(/\W+/)
+    .filter((word) => word.length > 3);
   const careerHits = careerWords.filter((word) => haystack.includes(word)).length;
   return directRoleMatch ? 1.85 : Math.min(2, 1 + careerHits * 0.25);
 }
 
 function calculateRecencyBonus(createdAt: string) {
-  const weeksOld = Math.max(
-    0,
-    (Date.now() - new Date(createdAt).getTime()) / (1000 * 60 * 60 * 24 * 7)
-  );
+  const weeksOld = Math.max(0, (Date.now() - new Date(createdAt).getTime()) / (1000 * 60 * 60 * 24 * 7));
   return Math.max(0.25, Number((1 - weeksOld * 0.1).toFixed(2)));
 }
 

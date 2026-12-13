@@ -13,7 +13,7 @@ export function WaveformAnimation({ bars, active, color = colors.red }: Waveform
     <View style={styles.waveform} accessibilityLabel="Live audio waveform">
       {bars.map((height, index) => (
         <View
-          key={`${height}-${index}`}
+          key={index}
           style={[
             styles.bar,
             {

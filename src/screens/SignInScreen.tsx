@@ -1,20 +1,81 @@
+// Email + password sign-in (Supabase Auth). "Confirm email" is turned off in
+// the Supabase project, so creating an account signs you straight in and no
+// email has to be sent.
+
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { BriefcaseBusiness, GraduationCap, Mail, MapPin } from 'lucide-react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Eye, EyeOff, Lock, Mail, MapPin } from 'lucide-react-native';
 
+import { ErrorText, PrimaryButton } from '../components/ui';
+import { supabase } from '../lib/supabase';
 import { colors } from '../theme/colors';
-import { MockUserRole } from '../types';
 
-interface SignInScreenProps {
-  onContinue: (role: MockUserRole, email: string) => void;
-}
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD = 8;
 
-export function SignInScreen({ onContinue }: SignInScreenProps) {
-  const [role, setRole] = useState<MockUserRole>('student');
-  const [email, setEmail] = useState('sbishno2@asu.edu');
+type Mode = 'signIn' | 'signUp';
+
+export function SignInScreen() {
+  const [mode, setMode] = useState<Mode>('signIn');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const submit = async () => {
+    const address = email.trim().toLowerCase();
+    if (!EMAIL_PATTERN.test(address)) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    if (password.length < MIN_PASSWORD) {
+      setError(`Use a password of at least ${MIN_PASSWORD} characters.`);
+      return;
+    }
+
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+
+    if (mode === 'signIn') {
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email: address, password });
+      setBusy(false);
+      if (signInError) {
+        setError(
+          /invalid login credentials/i.test(signInError.message)
+            ? 'Wrong email or password. New here? Create an account below.'
+            : signInError.message
+        );
+      }
+      // On success, App.tsx sees the new session and moves on.
+      return;
+    }
+
+    const { data, error: signUpError } = await supabase.auth.signUp({ email: address, password });
+    setBusy(false);
+    if (signUpError) {
+      setError(signUpError.message);
+      return;
+    }
+    if (!data.session) {
+      // The project still requires email confirmation.
+      setNotice(
+        'Account created, but this Supabase project still asks for email confirmation. Turn off “Confirm email” in Supabase (Authentication → Sign In / Providers → Email), or open the link we emailed you, then sign in.'
+      );
+      setMode('signIn');
+    }
+  };
+
+  const switchMode = () => {
+    setMode((current) => (current === 'signIn' ? 'signUp' : 'signIn'));
+    setError(null);
+    setNotice(null);
+  };
 
   return (
-    <View style={styles.screen}>
+    <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.logoBlock}>
         <View style={styles.logo}>
           <MapPin size={30} color={colors.black} />
@@ -23,81 +84,67 @@ export function SignInScreen({ onContinue }: SignInScreenProps) {
       </View>
 
       <View style={styles.heroCopy}>
-        <Text style={styles.title}>Sign in to Ghosty</Text>
-        <Text style={styles.subtitle}>Connect with opportunities that matter</Text>
+        <Text style={styles.title}>{mode === 'signIn' ? 'Sign in to Ghosty' : 'Create your account'}</Text>
+        <Text style={styles.subtitle}>Never let a great conversation ghost you.</Text>
       </View>
 
       <View style={styles.card}>
-        <View style={styles.roleRow}>
-          <RoleButton
-            active={role === 'student'}
-            label="Student"
-            icon="student"
-            onPress={() => setRole('student')}
-          />
-          <RoleButton
-            active={role === 'recruiter'}
-            label="Recruiter"
-            icon="recruiter"
-            onPress={() => setRole('recruiter')}
-          />
-        </View>
-
         <View style={styles.inputWrap}>
           <Mail size={19} color={colors.textMuted} />
           <TextInput
             value={email}
             onChangeText={setEmail}
-            placeholder="Enter your email"
+            placeholder="you@example.com"
             placeholderTextColor={colors.textMuted}
             autoCapitalize="none"
+            autoComplete="email"
             keyboardType="email-address"
+            textContentType="emailAddress"
+            returnKeyType="next"
             style={styles.input}
           />
         </View>
 
-        <Pressable style={styles.primaryButton} onPress={() => onContinue(role, email)}>
-          <Text style={styles.primaryText}>Continue with Email</Text>
-        </Pressable>
-
-        <View style={styles.dividerRow}>
-          <View style={styles.divider} />
-          <Text style={styles.orText}>OR</Text>
-          <View style={styles.divider} />
+        <View style={styles.inputWrap}>
+          <Lock size={19} color={colors.textMuted} />
+          <TextInput
+            value={password}
+            onChangeText={setPassword}
+            placeholder={mode === 'signUp' ? `Password (${MIN_PASSWORD}+ characters)` : 'Password'}
+            placeholderTextColor={colors.textMuted}
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoComplete={mode === 'signUp' ? 'new-password' : 'current-password'}
+            textContentType={mode === 'signUp' ? 'newPassword' : 'password'}
+            returnKeyType="go"
+            onSubmitEditing={submit}
+            style={styles.input}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+            onPress={() => setShowPassword((value) => !value)}
+            hitSlop={10}
+          >
+            {showPassword ? <EyeOff size={19} color={colors.textMuted} /> : <Eye size={19} color={colors.textMuted} />}
+          </Pressable>
         </View>
 
-        <Pressable style={styles.googleButton} onPress={() => onContinue(role, email)}>
-          <Text style={styles.googleMark}>G</Text>
-          <Text style={styles.googleText}>Continue with Google</Text>
+        <ErrorText>{error}</ErrorText>
+        {notice ? <Text style={styles.notice}>{notice}</Text> : null}
+
+        <PrimaryButton label={mode === 'signIn' ? 'Sign in' : 'Create account'} onPress={submit} loading={busy} />
+
+        <Pressable onPress={switchMode} disabled={busy} style={styles.switchRow}>
+          <Text style={styles.switchText}>
+            {mode === 'signIn' ? 'New to Ghosty? ' : 'Already have an account? '}
+            <Text style={styles.link}>{mode === 'signIn' ? 'Create an account' : 'Sign in'}</Text>
+          </Text>
         </Pressable>
       </View>
 
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>Privacy Policy</Text>
-        <Text style={styles.footerText}>·</Text>
-        <Text style={styles.footerText}>Terms of Service</Text>
-      </View>
-    </View>
-  );
-}
-
-function RoleButton({
-  active,
-  label,
-  icon,
-  onPress
-}: {
-  active: boolean;
-  label: string;
-  icon: 'student' | 'recruiter';
-  onPress: () => void;
-}) {
-  const Icon = icon === 'student' ? GraduationCap : BriefcaseBusiness;
-  return (
-    <Pressable style={[styles.roleButton, active && styles.roleButtonActive]} onPress={onPress}>
-      <Icon size={22} color={active ? colors.black : colors.text} />
-      <Text style={[styles.roleText, active && styles.roleTextActive]}>{label}</Text>
-    </Pressable>
+      <Text style={styles.footerText}>Your contacts and notes are private to your account.</Text>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -156,33 +203,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.28,
     shadowRadius: 24
   },
-  roleRow: {
-    flexDirection: 'row',
-    gap: 12
-  },
-  roleButton: {
-    flex: 1,
-    height: 82,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: colors.backgroundSoft
-  },
-  roleButtonActive: {
-    backgroundColor: colors.amber,
-    borderColor: colors.amber
-  },
-  roleText: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: '900'
-  },
-  roleTextActive: {
-    color: colors.black
-  },
   inputWrap: {
     height: 58,
     borderRadius: 14,
@@ -199,62 +219,28 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 15
   },
-  primaryButton: {
-    height: 56,
-    borderRadius: 14,
-    backgroundColor: colors.amber,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  primaryText: {
-    color: colors.black,
-    fontSize: 15,
-    fontWeight: '900'
-  },
-  dividerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12
-  },
-  divider: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.border
-  },
-  orText: {
-    color: colors.textMuted,
-    fontSize: 12,
-    fontWeight: '800'
-  },
-  googleButton: {
-    height: 54,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.border,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-    backgroundColor: colors.grayChip
-  },
-  googleMark: {
+  notice: {
     color: colors.amber,
-    fontSize: 20,
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: '700'
+  },
+  switchRow: {
+    alignItems: 'center'
+  },
+  switchText: {
+    color: colors.textMuted,
+    fontSize: 13,
+    fontWeight: '700'
+  },
+  link: {
+    color: colors.amber,
     fontWeight: '900'
-  },
-  googleText: {
-    color: colors.text,
-    fontWeight: '800'
-  },
-  footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12
   },
   footerText: {
     color: colors.textMuted,
     fontSize: 12,
-    fontWeight: '700'
+    fontWeight: '700',
+    textAlign: 'center'
   }
 });

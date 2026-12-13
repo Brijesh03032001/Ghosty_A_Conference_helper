@@ -3,10 +3,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Mic } from 'lucide-react-native';
 
 import { colors } from '../../theme/colors';
-import { VoiceStatus } from '../../hooks/useVoiceRecorder';
+
+export type MicStatus = 'idle' | 'recording' | 'processing';
 
 interface MicButtonProps {
-  status: VoiceStatus;
+  status: MicStatus;
   onPress: () => void;
 }
 

@@ -1,44 +1,60 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ChevronRight, SlidersHorizontal } from 'lucide-react-native';
+import { ChevronRight } from 'lucide-react-native';
 
 import { colors, intentColors } from '../../theme/colors';
 import { Contact } from '../../types';
 
 interface PriorityQueueProps {
+  /** Contacts still waiting for a follow-up, already ranked. */
   contacts: Contact[];
   onSelect: (contact: Contact) => void;
 }
 
 export function PriorityQueue({ contacts, onSelect }: PriorityQueueProps) {
   const highPriority = contacts.filter((contact) => contact.valueScore >= 7);
-  const mediumPriority = contacts.filter((contact) => contact.valueScore < 7);
+  const otherPriority = contacts.filter((contact) => contact.valueScore < 7);
+  const dueNow = contacts.filter((contact) => contact.urgency === 'overdue' || contact.urgency === 'today').length;
+
+  if (!contacts.length) {
+    return (
+      <View style={styles.wrap}>
+        <Text style={styles.sectionLabel}>All caught up</Text>
+        <Text style={styles.subtitle}>
+          Nobody is waiting on a follow-up. Log a conversation from Events and Ghosty will queue the draft here.
+        </Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.wrap}>
       <View style={styles.headerRow}>
         <View style={styles.tabs}>
           <View style={[styles.tab, styles.activeTab]}>
-            <Text style={styles.activeTabText}>Today {highPriority.length}</Text>
+            <Text style={styles.activeTabText}>Due now {dueNow}</Text>
           </View>
           <View style={styles.tab}>
-            <Text style={styles.tabText}>This Week {contacts.length + 5}</Text>
+            <Text style={styles.tabText}>Waiting {contacts.length}</Text>
           </View>
         </View>
-        <SlidersHorizontal size={20} color={colors.textMuted} />
       </View>
 
-      <Text style={styles.sectionLabel}>High Priority</Text>
-      <View style={styles.list}>
-        {highPriority.map((contact) => (
-          <QueueRow key={contact.id} contact={contact} onSelect={onSelect} />
-        ))}
-      </View>
-
-      {mediumPriority.length > 0 && (
+      {highPriority.length > 0 && (
         <>
-          <Text style={[styles.sectionLabel, styles.mutedSection]}>Medium Priority</Text>
+          <Text style={styles.sectionLabel}>High Priority</Text>
           <View style={styles.list}>
-            {mediumPriority.map((contact) => (
+            {highPriority.map((contact) => (
+              <QueueRow key={contact.id} contact={contact} onSelect={onSelect} />
+            ))}
+          </View>
+        </>
+      )}
+
+      {otherPriority.length > 0 && (
+        <>
+          <Text style={[styles.sectionLabel, styles.mutedSection]}>Other Connections</Text>
+          <View style={styles.list}>
+            {otherPriority.map((contact) => (
               <QueueRow key={contact.id} contact={contact} onSelect={onSelect} />
             ))}
           </View>
@@ -63,9 +79,7 @@ function QueueRow({ contact, onSelect }: { contact: Contact; onSelect: (contact:
       </View>
       <View style={styles.rowBody}>
         <Text style={styles.name}>{contact.name}</Text>
-        <Text style={styles.subtitle}>
-          {contact.role} · {contact.company}
-        </Text>
+        <Text style={styles.subtitle}>{[contact.role, contact.company].filter(Boolean).join(' · ')}</Text>
         <View style={[styles.dueChip, { backgroundColor: `${urgencyColor}20` }]}>
           <Text style={[styles.dueText, { color: urgencyColor }]}>{contact.dueLabel}</Text>
         </View>
