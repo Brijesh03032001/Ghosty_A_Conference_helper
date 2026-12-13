@@ -1,0 +1,183 @@
+[
+  {
+    "id": "01-header-clean",
+    "condition": "clean",
+    "name": "Priya Raman",
+    "title": "Staff Machine Learning Engineer",
+    "company": "Northwind Robotics",
+    "email": "priya.raman@northwind-robotics.com",
+    "phone": "+1 (480) 555-0142",
+    "url": "linkedin.com/in/priyaraman-ml",
+    "isCard": true
+  },
+  {
+    "id": "02-bar-angled",
+    "condition": "angled",
+    "name": "Marco Bellini",
+    "title": "Head of Partnerships",
+    "company": "Lumen Grid Energy",
+    "email": "marco@lumengrid.io",
+    "phone": "+1 (602) 555-0178",
+    "url": "lumengrid.io",
+    "isCard": true
+  },
+  {
+    "id": "03-centered-dim",
+    "condition": "dim",
+    "name": "Amara Okafor",
+    "title": "Associate Professor of Bioengineering",
+    "company": "Sonoran Institute of Technology",
+    "email": "a.okafor@sonoran-tech.edu",
+    "phone": "(480) 555-0110",
+    "url": "sonoran-tech.edu/~aokafor",
+    "isCard": true
+  },
+  {
+    "id": "04-dark-clean",
+    "condition": "clean",
+    "name": "Kenji Watanabe",
+    "title": "Senior Product Designer",
+    "company": "Pebble & Pine Studio",
+    "email": "kenji@pebbleandpine.design",
+    "phone": "+81 3-5550-0127",
+    "url": "linkedin.com/in/kenjiwatanabe",
+    "isCard": true
+  },
+  {
+    "id": "05-header-blur",
+    "condition": "blur",
+    "name": "Sofía Herrera-Núñez",
+    "title": "Data Science Manager",
+    "company": "Cactus Analytics",
+    "email": "sofia.herrera@cactusanalytics.com",
+    "phone": "+1 (520) 555-0163",
+    "url": "cactusanalytics.com",
+    "isCard": true
+  },
+  {
+    "id": "06-tagline-angled",
+    "condition": "angled",
+    "name": "Ethan Brooks",
+    "title": "Talent Acquisition Partner",
+    "company": "Harborview Health",
+    "email": "ethan.brooks@harborviewhealth.org",
+    "phone": "(206) 555-0191",
+    "url": "linkedin.com/in/ethanbrooks-ta",
+    "isCard": true
+  },
+  {
+    "id": "07-minimal-lowres",
+    "condition": "lowres",
+    "name": "Leila Haddad",
+    "title": "Founder & CEO",
+    "company": "Quillstack",
+    "email": "leila@quillstack.ai",
+    "phone": "+1 (415) 555-0134",
+    "url": "quillstack.ai",
+    "isCard": true
+  },
+  {
+    "id": "08-bar-dim",
+    "condition": "dim",
+    "name": "Grace O'Neill",
+    "title": "Principal Security Engineer",
+    "company": "Ironclad Cloud Systems",
+    "email": "grace.oneill@ironclad-cloud.com",
+    "phone": "+1 (512) 555-0156",
+    "url": "linkedin.com/in/graceoneill-sec",
+    "isCard": true
+  },
+  {
+    "id": "09-columns-blur",
+    "condition": "blur",
+    "name": "Rahul Iyer",
+    "title": "Developer Advocate",
+    "company": "Tessellate Labs",
+    "email": "rahul@tessellatelabs.dev",
+    "phone": "+1 (408) 555-0185",
+    "url": "tessellatelabs.dev",
+    "isCard": true
+  },
+  {
+    "id": "10-header-angled",
+    "condition": "angled",
+    "name": "Hannah Becker",
+    "title": "Recruiting Coordinator",
+    "company": "Copperline Bank",
+    "email": "hbecker@copperlinebank.com",
+    "phone": "(312) 555-0147",
+    "url": "copperlinebank.com/careers",
+    "isCard": true
+  },
+  {
+    "id": "11-portrait-clean",
+    "condition": "clean",
+    "name": "Tomás Silva",
+    "title": "Mechanical Engineer II",
+    "company": "Arcwell Aerospace",
+    "email": "tomas.silva@arcwell-aero.com",
+    "phone": "+1 (623) 555-0129",
+    "url": "linkedin.com/in/tomassilva-me",
+    "isCard": true
+  },
+  {
+    "id": "12-columns-lowres",
+    "condition": "lowres",
+    "name": "Mei Lin Zhou",
+    "title": "VP of Engineering",
+    "company": "Brightpath Learning",
+    "email": "meilin.zhou@brightpathlearning.com",
+    "phone": "+1 (617) 555-0172",
+    "url": "brightpathlearning.com",
+    "isCard": true
+  },
+  {
+    "id": "14-hard-heavy-blur",
+    "condition": "heavy-blur",
+    "name": "Noah Fitzgerald",
+    "title": "Solutions Architect",
+    "company": "Granite Peak Software",
+    "email": "noah.fitzgerald@granitepeak.io",
+    "phone": "+1 (303) 555-0115",
+    "url": "granitepeak.io",
+    "isCard": true
+  },
+  {
+    "id": "15-hard-tiny",
+    "condition": "tiny",
+    "name": "Ines Moreau",
+    "title": "Senior Data Engineer",
+    "company": "Bluefin Logistics",
+    "email": "ines.moreau@bluefinlogistics.com",
+    "phone": "+1 (469) 555-0138",
+    "url": "linkedin.com/in/inesmoreau-data",
+    "isCard": true
+  },
+  {
+    "id": "16-hard-steep-angle",
+    "condition": "steep",
+    "name": "Samuel Adeyemi",
+    "title": "Product Manager, Payments",
+    "company": "Kestrel Finance",
+    "email": "samuel.adeyemi@kestrelfinance.com",
+    "phone": "(646) 555-0163",
+    "url": "kestrelfinance.com",
+    "isCard": true
+  },
+  {
+    "id": "17-hard-glare",
+    "condition": "glare",
+    "name": "Yuki Tanaka",
+    "title": "Research Scientist",
+    "company": "Aurora Vision Lab",
+    "email": "yuki.tanaka@auroravision.ai",
+    "phone": "+1 (650) 555-0181",
+    "url": "auroravision.ai/team/yuki",
+    "isCard": true
+  },
+  {
+    "id": "13-not-a-card",
+    "condition": "clean",
+    "isCard": false
+  }
+]

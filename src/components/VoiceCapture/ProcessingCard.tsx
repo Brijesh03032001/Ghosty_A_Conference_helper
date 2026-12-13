@@ -2,17 +2,36 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../../theme/colors';
 
-export function ProcessingCard() {
+export type ProcessingStage = 'transcribing' | 'analyzing' | 'saving';
+
+const steps: Array<{ stage: ProcessingStage; label: string }> = [
+  { stage: 'transcribing', label: 'Transcribe' },
+  { stage: 'analyzing', label: 'Contact card' },
+  { stage: 'saving', label: 'Score + drafts' }
+];
+
+const titles: Record<ProcessingStage, string> = {
+  transcribing: 'Transcribing your memo…',
+  analyzing: 'Building the contact card…',
+  saving: 'Scoring and drafting follow-ups…'
+};
+
+/** Shows which real pipeline step a capture is on. Typed notes and QR adds skip transcription. */
+export function ProcessingCard({ stage, voice = true }: { stage: ProcessingStage; voice?: boolean }) {
+  const shown = voice ? steps : steps.filter((step) => step.stage !== 'transcribing');
+  const current = shown.findIndex((step) => step.stage === stage);
   return (
-    <View style={styles.wrap}>
+    <View style={styles.wrap} accessibilityLiveRegion="polite">
       <View style={styles.orb}>
         <Text style={styles.ghost}>G</Text>
       </View>
-      <Text style={styles.title}>Ghosty is thinking...</Text>
+      <Text style={styles.title}>{titles[stage]}</Text>
       <View style={styles.steps}>
-        <Text style={[styles.step, styles.done]}>Transcribed</Text>
-        <Text style={[styles.step, styles.active]}>Extracting</Text>
-        <Text style={styles.step}>Scoring</Text>
+        {shown.map((step, index) => (
+          <Text key={step.stage} style={[styles.step, index < current && styles.done, index === current && styles.active]}>
+            {index < current ? `✓ ${step.label}` : step.label}
+          </Text>
+        ))}
       </View>
       <View style={styles.skeleton}>
         <View style={styles.lineLong} />
@@ -25,6 +44,8 @@ export function ProcessingCard() {
 
 const styles = StyleSheet.create({
   wrap: {
+    // Full width, so the skeleton's percentage widths have something to measure against.
+    width: '100%',
     gap: 16,
     alignItems: 'center',
     paddingHorizontal: 24

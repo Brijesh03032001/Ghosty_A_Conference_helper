@@ -9,13 +9,16 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Ghosty uses the microphone to capture voice memos after conversations."
+        "NSMicrophoneUsageDescription": "Ghosty uses the microphone to capture voice memos after conversations.",
+        "NSCameraUsageDescription": "Ghosty uses the camera to scan contact QR codes and business cards."
       }
     },
     "android": {
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "permissions": ["RECORD_AUDIO"]
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro"
@@ -26,7 +29,30 @@
         {
           "microphonePermission": "Ghosty uses the microphone to capture voice memos after conversations."
         }
-      ]
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Ghosty uses the camera to scan contact QR codes and business cards.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ghosty reads the photo of a business card you choose.",
+          "cameraPermission": "Ghosty uses the camera to scan contact QR codes and business cards.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#F59E0B"
+        }
+      ],
+      "@sentry/react-native"
     ]
   }
 }

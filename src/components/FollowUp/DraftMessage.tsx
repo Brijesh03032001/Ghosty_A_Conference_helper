@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { Copy, Send } from 'lucide-react-native';
+import { CheckCircle2, Copy, Send, Sparkles } from 'lucide-react-native';
 
+import { ErrorText, PrimaryButton } from '../ui';
+import { rewriteDraft } from '../../services/ai';
+import { useGhostyStore } from '../../store/useGhostyStore';
 import { colors } from '../../theme/colors';
-import { Contact, DraftType } from '../../types';
+import { Contact, DraftMessages, DraftType, RewriteMode } from '../../types';
 
 const tabs: Array<{ value: DraftType; label: string }> = [
   { value: 'linkedin', label: 'LinkedIn' },
@@ -12,45 +15,110 @@ const tabs: Array<{ value: DraftType; label: string }> = [
   { value: 'coverLetter', label: 'Cover Letter' }
 ];
 
-type QuickAction = 'shorter' | 'formal' | 'skill';
-
-const quickActions: Array<{ key: QuickAction; label: string; prompt: string }> = [
-  {
-    key: 'shorter',
-    label: 'Make shorter',
-    prompt: 'Rewrite this message to be significantly shorter and more concise. Keep the same tone and the specific conversation references. Cut filler. Aim for 2-3 sentences max for LinkedIn, 3-4 for email, or half the length for cover letters.'
-  },
-  {
-    key: 'formal',
-    label: 'More formal',
-    prompt: 'Rewrite this message in a more formal, professional tone. Keep the specific conversation references but use polished business language. Do not add filler phrases like "Hope this finds you well".'
-  },
-  {
-    key: 'skill',
-    label: 'Add skill highlight',
-    prompt: 'Rewrite this message to naturally weave in a brief mention of a relevant technical or product skill (e.g. analytics, prototyping, growth experimentation, SQL, React Native). Keep the conversation references and do not make it sound like a resume dump.'
-  }
+const quickActions: Array<{ key: RewriteMode; label: string }> = [
+  { key: 'shorter', label: 'Make shorter' },
+  { key: 'formal', label: 'More formal' },
+  { key: 'skill', label: 'Add skill highlight' }
 ];
 
-interface DraftMessageProps {
-  contact: Contact;
-  onSent?: (contactId: string) => void;
-}
+const EMPTY: DraftMessages = { linkedin: '', email: '', coverLetter: '' };
 
-export function DraftMessage({ contact, onSent }: DraftMessageProps) {
+export function DraftMessage({ contact }: { contact: Contact }) {
+  const followUp = useGhostyStore((state) => state.followUps[contact.id]);
+  const profile = useGhostyStore((state) => state.profile);
+  const generateDrafts = useGhostyStore((state) => state.generateDrafts);
+  const saveDraft = useGhostyStore((state) => state.saveDraft);
+  const markSent = useGhostyStore((state) => state.markSent);
+
   const [activeTab, setActiveTab] = useState<DraftType>('linkedin');
+  const [drafts, setDrafts] = useState<DraftMessages>(followUp?.drafts ?? EMPTY);
   const [copied, setCopied] = useState(false);
-  const [drafts, setDrafts] = useState(contact.draftMessages);
-  const [loading, setLoading] = useState<QuickAction | null>(null);
+  const [busy, setBusy] = useState<RewriteMode | 'generate' | 'send' | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const activeDraft = drafts[activeTab];
+  const hasDrafts = Boolean(drafts.linkedin || drafts.email || drafts.coverLetter);
+  const sent = followUp?.status === 'sent';
+
+  // Pick up drafts generated or saved elsewhere (e.g. right after a capture).
+  useEffect(() => {
+    if (followUp?.drafts) setDrafts(followUp.drafts);
+  }, [followUp?.drafts]);
 
   const actionLabel = useMemo(
-    () => (activeTab === 'linkedin' ? 'Send via LinkedIn' : activeTab === 'email' ? 'Send Email' : 'Save Draft'),
+    () => (activeTab === 'linkedin' ? 'Copy & open LinkedIn' : activeTab === 'email' ? 'Open in Mail' : 'Copy cover letter'),
     [activeTab]
   );
 
-  const updateDraft = (value: string) => {
-    setDrafts((existing) => ({ ...existing, [activeTab]: value }));
+  const persist = (channel: DraftType, text: string) => {
+    if (followUp?.drafts[channel] === text) return;
+    saveDraft(contact.id, channel, text).catch((saveError: unknown) =>
+      setError(saveError instanceof Error ? saveError.message : 'Could not save the draft.')
+    );
+  };
+
+  const generate = async () => {
+    setBusy('generate');
+    setError(null);
+    try {
+      await generateDrafts(contact.id);
+    } catch (generateError) {
+      setError(generateError instanceof Error ? generateError.message : 'Could not write drafts.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const applyQuickAction = async (mode: RewriteMode) => {
+    if (busy || !activeDraft.trim()) return;
+    setBusy(mode);
+    setError(null);
+    try {
+      const text = await rewriteDraft({ draft: activeDraft, mode, channel: activeTab, contact, profile });
+      setDrafts((existing) => ({ ...existing, [activeTab]: text }));
+      persist(activeTab, text);
+    } catch (rewriteError) {
+      setError(rewriteError instanceof Error ? rewriteError.message : 'The rewrite failed.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const confirmSent = (channel: DraftType) => {
+    Alert.alert('Did you send it?', 'Ghosty will mark this follow-up as done and take it out of your queue.', [
+      { text: 'Not yet', style: 'cancel' },
+      {
+        text: 'Yes, mark sent',
+        onPress: () => {
+          setBusy('send');
+          markSent(contact.id, channel)
+            .catch((sendError: unknown) => setError(sendError instanceof Error ? sendError.message : 'Could not update.'))
+            .finally(() => setBusy(null));
+        }
+      }
+    ]);
+  };
+
+  const send = async () => {
+    persist(activeTab, activeDraft);
+    await Clipboard.setStringAsync(activeDraft);
+    if (activeTab === 'email') {
+      const subject = encodeURIComponent('Following up on our conversation');
+      const body = encodeURIComponent(activeDraft);
+      await Linking.openURL(`mailto:${contact.email}?subject=${subject}&body=${body}`).catch(() =>
+        setError('No mail app is set up. The email was copied instead.')
+      );
+    } else if (activeTab === 'linkedin') {
+      const url = contact.linkedin
+        ? /^https?:/i.test(contact.linkedin)
+          ? contact.linkedin
+          : `https://${contact.linkedin}`
+        : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(`${contact.name} ${contact.company}`)}`;
+      await Linking.openURL(url).catch(() => undefined);
+    } else {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1300);
+    }
+    confirmSent(activeTab);
   };
 
   const copyDraft = async () => {
@@ -59,28 +127,39 @@ export function DraftMessage({ contact, onSent }: DraftMessageProps) {
     setTimeout(() => setCopied(false), 1300);
   };
 
-  const applyQuickAction = async (action: (typeof quickActions)[number]) => {
-    if (loading) return;
-    setLoading(action.key);
-
-    try {
-      const rewritten = await rewriteDraft(activeDraft, action.prompt, contact.name, contact.company);
-      setDrafts((existing) => ({ ...existing, [activeTab]: rewritten }));
-    } catch {
-      // Silently keep the current draft on failure
-    } finally {
-      setLoading(null);
-    }
-  };
+  if (!hasDrafts) {
+    return (
+      <View style={styles.card}>
+        <Text style={styles.aiLabel}>No drafts yet</Text>
+        <Text style={styles.input}>
+          Ghosty writes a LinkedIn note, an email and a cover letter from what you captured about {contact.name}.
+        </Text>
+        <ErrorText>{error}</ErrorText>
+        <PrimaryButton
+          label="Write my follow-ups"
+          icon={<Sparkles size={18} color={colors.black} />}
+          onPress={generate}
+          loading={busy === 'generate'}
+        />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.wrap}>
+      {sent && (
+        <View style={styles.sentBanner}>
+          <CheckCircle2 size={18} color={colors.teal} />
+          <Text style={styles.sentText}>
+            Sent{followUp?.sentAt ? ` on ${new Date(followUp.sentAt).toLocaleDateString()}` : ''}
+          </Text>
+        </View>
+      )}
+
       <View style={styles.tabs}>
         {tabs.map((tab) => (
           <Pressable key={tab.value} onPress={() => setActiveTab(tab.value)} style={styles.tab}>
-            <Text style={[styles.tabText, activeTab === tab.value && styles.activeTabText]}>
-              {tab.label}
-            </Text>
+            <Text style={[styles.tabText, activeTab === tab.value && styles.activeTabText]}>{tab.label}</Text>
             {activeTab === tab.value && <View style={styles.activeLine} />}
           </Pressable>
         ))}
@@ -90,7 +169,8 @@ export function DraftMessage({ contact, onSent }: DraftMessageProps) {
         <Text style={styles.aiLabel}>AI Draft - tap to edit</Text>
         <TextInput
           value={activeDraft}
-          onChangeText={updateDraft}
+          onChangeText={(value) => setDrafts((existing) => ({ ...existing, [activeTab]: value }))}
+          onEndEditing={() => persist(activeTab, activeDraft)}
           multiline
           style={styles.input}
           placeholderTextColor={colors.textMuted}
@@ -102,122 +182,63 @@ export function DraftMessage({ contact, onSent }: DraftMessageProps) {
         {quickActions.map((action) => (
           <Pressable
             key={action.key}
-            style={[styles.quickPill, loading === action.key && styles.quickPillActive]}
-            onPress={() => applyQuickAction(action)}
-            disabled={loading !== null}
+            style={[styles.quickPill, busy === action.key && styles.quickPillActive]}
+            onPress={() => applyQuickAction(action.key)}
+            disabled={busy !== null}
           >
-            {loading === action.key ? (
+            {busy === action.key ? (
               <ActivityIndicator size="small" color={colors.amber} />
             ) : (
-              <Text style={[styles.quickPillText, loading !== null && styles.quickPillDisabled]}>
-                {action.label}
-              </Text>
+              <Text style={[styles.quickPillText, busy !== null && styles.quickPillDisabled]}>{action.label}</Text>
             )}
           </Pressable>
         ))}
+        <Pressable style={styles.quickPill} onPress={generate} disabled={busy !== null}>
+          {busy === 'generate' ? (
+            <ActivityIndicator size="small" color={colors.amber} />
+          ) : (
+            <Text style={[styles.quickPillText, busy !== null && styles.quickPillDisabled]}>Rewrite all</Text>
+          )}
+        </Pressable>
       </View>
+
+      <ErrorText>{error}</ErrorText>
 
       <View style={styles.bottomActions}>
         <Pressable style={styles.copyButton} onPress={copyDraft}>
           <Copy size={18} color={colors.text} />
           <Text style={styles.copyText}>{copied ? 'Copied' : 'Copy'}</Text>
         </Pressable>
-        <Pressable style={styles.sendButton} onPress={() => onSent?.(contact.id)}>
-          <Send size={18} color={colors.black} />
-          <Text style={styles.sendText}>{actionLabel}</Text>
+        <Pressable style={styles.sendButton} onPress={send} disabled={busy !== null || !activeDraft.trim()}>
+          {busy === 'send' ? (
+            <ActivityIndicator color={colors.black} />
+          ) : (
+            <>
+              <Send size={18} color={colors.black} />
+              <Text style={styles.sendText}>{actionLabel}</Text>
+            </>
+          )}
         </Pressable>
       </View>
     </View>
   );
 }
 
-// ---------------------------------------------------------------------------
-// AI rewrite helper
-// ---------------------------------------------------------------------------
-
-function getEnv(key: string) {
-  // Expo inlines EXPO_PUBLIC_* at build time via Metro bundler
-  const vars: Record<string, string | undefined> = {
-    EXPO_PUBLIC_ANTHROPIC_API_KEY: process.env.EXPO_PUBLIC_ANTHROPIC_API_KEY,
-  };
-  return vars[key];
-}
-
-async function rewriteDraft(
-  currentDraft: string,
-  instruction: string,
-  contactName: string,
-  company: string
-): Promise<string> {
-  const apiKey = getEnv('EXPO_PUBLIC_ANTHROPIC_API_KEY');
-
-  if (!apiKey) {
-    // Demo fallback: apply a simple local transformation
-    return applyDemoRewrite(currentDraft, instruction);
-  }
-
-  const response = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01'
-    },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 800,
-      system: `You rewrite follow-up messages for Ghosty, a conference networking app. The message is to ${contactName} at ${company}. Return ONLY the rewritten message text. No preamble, no quotes, no explanation.`,
-      messages: [
-        {
-          role: 'user',
-          content: `${instruction}\n\nCurrent message:\n${currentDraft}`
-        }
-      ]
-    })
-  });
-
-  if (!response.ok) {
-    return applyDemoRewrite(currentDraft, instruction);
-  }
-
-  const data = (await response.json()) as { content?: Array<{ text?: string }> };
-  const text = data.content?.[0]?.text?.trim();
-  return text || currentDraft;
-}
-
-function applyDemoRewrite(draft: string, instruction: string): string {
-  if (instruction.includes('shorter')) {
-    // Aggressively shorten: take the core message only
-    const sentences = draft.split(/(?<=[.!?])\s+/).filter(Boolean);
-    if (sentences.length <= 2) {
-      // Already short — trim to one punchy sentence
-      const first = sentences[0] ?? draft;
-      const trimmed = first.replace(/,\s*(especially|because|which|and)[^.]*/, '');
-      return trimmed.endsWith('.') ? trimmed : `${trimmed}.`;
-    }
-    return sentences.slice(0, 2).join(' ');
-  }
-
-  if (instruction.includes('formal')) {
-    return draft
-      .replace(/Hi /g, 'Dear ')
-      .replace(/I loved/g, 'I was impressed by')
-      .replace(/I would love to/g, 'I would welcome the opportunity to')
-      .replace(/stuck with me/g, 'resonated strongly')
-      .replace(/I am happy to/g, 'I would be pleased to')
-      .replace(/I kept thinking/g, 'I have been reflecting on')
-      .replace(/I would enjoy/g, 'I would be delighted to');
-  }
-
-  if (instruction.includes('skill')) {
-    const skillLine = '\n\nIn my recent work, I built analytics dashboards and AI workflow prototypes that directly relate to the challenges we discussed.';
-    return draft.trimEnd() + skillLine;
-  }
-
-  return draft;
-}
-
 const styles = StyleSheet.create({
+  sentBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(20,184,166,0.28)',
+    backgroundColor: colors.tealSoft,
+    padding: 12
+  },
+  sentText: {
+    color: colors.teal,
+    fontWeight: '900'
+  },
   wrap: {
     gap: 16
   },

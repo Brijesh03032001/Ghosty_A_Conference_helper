@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-13",
+  "embedCost": 0,
+  "results": [
+    {
+      "mode": "Keyword only",
+      "hit1": 17,
+      "hit3": 19,
+      "mrr": 0.728,
+      "perQuestion": [
+        {
+          "question": "Who works at Datadog?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who mentioned the SRE internship?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who talked about a data marketplace?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is a recruiter at Meta?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who offered to do a mock interview?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who can refer me to Google?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who gave me tips about the Apple interview loop?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is a product manager?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Which startup founder is looking for a founding engineer?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who said there is a fellowship I should apply to?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who invests in developer tools?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is the VP of engineering I met?",
+          "kind": "keyword",
+          "rank": 2
+        },
+        {
+          "question": "Which journalist could cover my launch?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Do I know anyone at a music streaming company?",
+          "kind": "paraphrase",
+          "rank": null
+        },
+        {
+          "question": "Who could help me get into robot manipulation research?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who can critique my UI design work?",
+          "kind": "paraphrase",
+          "rank": null
+        },
+        {
+          "question": "Who offered to look over my grad school essay?",
+          "kind": "paraphrase",
+          "rank": 5
+        },
+        {
+          "question": "Who is hiring in fintech?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Anyone working on AI for hospitals or patients?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who knows about chips for running neural networks?",
+          "kind": "paraphrase",
+          "rank": null
+        },
+        {
+          "question": "Is there a venture capitalist in my network?",
+          "kind": "paraphrase",
+          "rank": null
+        },
+        {
+          "question": "Who works in government or public-service tech?",
+          "kind": "paraphrase",
+          "rank": 2
+        },
+        {
+          "question": "Who lives in South America?",
+          "kind": "paraphrase",
+          "rank": null
+        },
+        {
+          "question": "Who could connect me with a machine learning team?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who works on cloud file storage?",
+          "kind": "paraphrase",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "Meaning only",
+      "hit1": 21,
+      "hit3": 24,
+      "mrr": 0.9057142857142857,
+      "perQuestion": [
+        {
+          "question": "Who works at Datadog?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who mentioned the SRE internship?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who talked about a data marketplace?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is a recruiter at Meta?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who offered to do a mock interview?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who can refer me to Google?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who gave me tips about the Apple interview loop?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is a product manager?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Which startup founder is looking for a founding engineer?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who said there is a fellowship I should apply to?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who invests in developer tools?",
+          "kind": "keyword",
+          "rank": 2
+        },
+        {
+          "question": "Who is the VP of engineering I met?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Which journalist could cover my launch?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Do I know anyone at a music streaming company?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who could help me get into robot manipulation research?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who can critique my UI design work?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who offered to look over my grad school essay?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who is hiring in fintech?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Anyone working on AI for hospitals or patients?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who knows about chips for running neural networks?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Is there a venture capitalist in my network?",
+          "kind": "paraphrase",
+          "rank": 2
+        },
+        {
+          "question": "Who works in government or public-service tech?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who lives in South America?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who could connect me with a machine learning team?",
+          "kind": "paraphrase",
+          "rank": 7
+        },
+        {
+          "question": "Who works on cloud file storage?",
+          "kind": "paraphrase",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "mode": "Hybrid (app)",
+      "hit1": 21,
+      "hit3": 25,
+      "mrr": 0.92,
+      "perQuestion": [
+        {
+          "question": "Who works at Datadog?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who mentioned the SRE internship?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who talked about a data marketplace?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is a recruiter at Meta?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who offered to do a mock interview?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who can refer me to Google?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who gave me tips about the Apple interview loop?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who is a product manager?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Which startup founder is looking for a founding engineer?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who said there is a fellowship I should apply to?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Who invests in developer tools?",
+          "kind": "keyword",
+          "rank": 2
+        },
+        {
+          "question": "Who is the VP of engineering I met?",
+          "kind": "keyword",
+          "rank": 1
+        },
+        {
+          "question": "Which journalist could cover my launch?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Do I know anyone at a music streaming company?",
+          "kind": "paraphrase",
+          "rank": 2
+        },
+        {
+          "question": "Who could help me get into robot manipulation research?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who can critique my UI design work?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who offered to look over my grad school essay?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who is hiring in fintech?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Anyone working on AI for hospitals or patients?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who knows about chips for running neural networks?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Is there a venture capitalist in my network?",
+          "kind": "paraphrase",
+          "rank": 2
+        },
+        {
+          "question": "Who works in government or public-service tech?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who lives in South America?",
+          "kind": "paraphrase",
+          "rank": 2
+        },
+        {
+          "question": "Who could connect me with a machine learning team?",
+          "kind": "paraphrase",
+          "rank": 1
+        },
+        {
+          "question": "Who works on cloud file storage?",
+          "kind": "paraphrase",
+          "rank": 1
+        }
+      ]
+    }
+  ]
+}

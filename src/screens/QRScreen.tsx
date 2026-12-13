@@ -1,64 +1,67 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Share2 } from 'lucide-react-native';
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ArrowLeft, Share2 } from 'lucide-react-native';
 
+import { ContactQr } from '../components/ContactQr';
+import { buildShareText } from '../services/qr';
+import { useAppNavigation } from '../navigation/types';
+import { useGhostyStore } from '../store/useGhostyStore';
 import { colors } from '../theme/colors';
 
-const qrCells = Array.from({ length: 121 }, (_, index) => {
-  const row = Math.floor(index / 11);
-  const col = index % 11;
-  const finder =
-    (row < 3 && col < 3) ||
-    (row < 3 && col > 7) ||
-    (row > 7 && col < 3);
-  return finder || (row * 7 + col * 5 + row * col) % 4 === 0;
-});
-
 export function QRScreen() {
+  const navigation = useAppNavigation();
+  const profile = useGhostyStore((state) => state.profile);
+  if (!profile) return null;
+
+  const subtitle = [profile.title, profile.school].filter(Boolean).join(' · ');
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <Pressable style={styles.back} onPress={() => navigation.goBack()} accessibilityLabel="Back">
+        <ArrowLeft size={20} color={colors.text} />
+        <Text style={styles.backText}>Back</Text>
+      </Pressable>
       <View style={styles.header}>
         <Text style={styles.title}>Ghosty QR</Text>
         <Text style={styles.subtitle}>Swap identity first, capture context after.</Text>
       </View>
 
       <View style={styles.qrCard}>
-        <Text style={styles.cardLabel}>Your Ghosty Code</Text>
-        <View style={styles.qr}>
-          {qrCells.map((active, index) => (
-            <View key={index} style={[styles.qrCell, active && styles.qrCellActive]} />
-          ))}
-          <View style={styles.qrLogo}>
-            <Text style={styles.qrLogoText}>S</Text>
-          </View>
-        </View>
-        <Text style={styles.profile}>Shrey Bishnoi · Software Engineer · ASU</Text>
-        <Text style={styles.handle}>@shreybishnoi</Text>
-        <Pressable style={styles.shareButton}>
+        <Text style={styles.cardLabel}>Your contact code</Text>
+        <ContactQr profile={profile} size={222} />
+        <Text style={styles.profile}>{profile.name}</Text>
+        {subtitle ? <Text style={styles.meta}>{subtitle}</Text> : null}
+        {profile.linkedin ? <Text style={styles.handle}>{profile.linkedin}</Text> : null}
+        <Pressable
+          style={styles.shareButton}
+          onPress={() => Share.share({ message: buildShareText(profile) }).catch(() => undefined)}
+        >
           <Share2 size={16} color={colors.amber} />
-          <Text style={styles.shareText}>Share</Text>
+          <Text style={styles.shareText}>Share as text</Text>
         </Pressable>
       </View>
 
-      <View style={styles.dividerRow}>
-        <View style={styles.divider} />
-        <Text style={styles.dividerText}>OR SCAN</Text>
-        <View style={styles.divider} />
+      <View style={styles.helpCard}>
+        <Text style={styles.helpTitle}>How it works</Text>
+        <Text style={styles.helpText}>
+          Anyone can point their phone camera at this code to save your name, email and link as a contact. To add
+          someone else, tap the scan button on the Capture screen and point it at their code, or photograph their business card.
+        </Text>
       </View>
-
-      <View style={styles.scanner}>
-        <View style={[styles.corner, styles.cornerTopLeft]} />
-        <View style={[styles.corner, styles.cornerTopRight]} />
-        <View style={[styles.corner, styles.cornerBottomLeft]} />
-        <View style={[styles.corner, styles.cornerBottomRight]} />
-        <Text style={styles.scanText}>Point at someone's Ghosty QR code</Text>
-      </View>
-
-      <Text style={styles.emailLink}>Enter email instead</Text>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  back: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start'
+  },
+  backText: {
+    color: colors.text,
+    fontWeight: '800'
+  },
   screen: {
     flex: 1,
     backgroundColor: colors.background
@@ -66,7 +69,7 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 22,
     paddingTop: 56,
-    paddingBottom: 124,
+    paddingBottom: 60,
     gap: 22
   },
   header: {
@@ -88,7 +91,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     padding: 20,
     alignItems: 'center',
-    gap: 14
+    gap: 12
   },
   cardLabel: {
     color: colors.amber,
@@ -97,46 +100,15 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     alignSelf: 'flex-start'
   },
-  qr: {
-    width: 222,
-    height: 222,
-    borderRadius: 18,
-    backgroundColor: colors.background,
-    padding: 14,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    position: 'relative'
-  },
-  qrCell: {
-    width: `${100 / 11}%`,
-    height: `${100 / 11}%`,
-    borderRadius: 2
-  },
-  qrCellActive: {
-    backgroundColor: colors.amber
-  },
-  qrLogo: {
-    position: 'absolute',
-    width: 44,
-    height: 44,
-    borderRadius: 999,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    alignItems: 'center',
-    justifyContent: 'center',
-    left: 89,
-    top: 89
-  },
-  qrLogoText: {
-    color: colors.amber,
-    fontWeight: '900',
-    fontSize: 20
-  },
   profile: {
     color: colors.text,
-    fontSize: 14,
-    fontWeight: '800',
+    fontSize: 16,
+    fontWeight: '900',
+    textAlign: 'center'
+  },
+  meta: {
+    color: colors.textMuted,
+    fontSize: 13,
     textAlign: 'center'
   },
   handle: {
@@ -158,69 +130,22 @@ const styles = StyleSheet.create({
     color: colors.amber,
     fontWeight: '900'
   },
-  dividerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12
-  },
-  divider: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.border
-  },
-  dividerText: {
-    color: colors.textMuted,
-    fontSize: 11,
-    fontWeight: '900'
-  },
-  scanner: {
-    height: 236,
-    borderRadius: 22,
+  helpCard: {
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden'
+    padding: 18,
+    gap: 8
   },
-  corner: {
-    position: 'absolute',
-    width: 42,
-    height: 42,
-    borderColor: colors.amber
+  helpTitle: {
+    color: colors.text,
+    fontSize: 16,
+    fontWeight: '900'
   },
-  cornerTopLeft: {
-    left: 28,
-    top: 28,
-    borderLeftWidth: 3,
-    borderTopWidth: 3
-  },
-  cornerTopRight: {
-    right: 28,
-    top: 28,
-    borderRightWidth: 3,
-    borderTopWidth: 3
-  },
-  cornerBottomLeft: {
-    left: 28,
-    bottom: 28,
-    borderLeftWidth: 3,
-    borderBottomWidth: 3
-  },
-  cornerBottomRight: {
-    right: 28,
-    bottom: 28,
-    borderRightWidth: 3,
-    borderBottomWidth: 3
-  },
-  scanText: {
+  helpText: {
     color: colors.textMuted,
-    fontSize: 13,
-    fontWeight: '700'
-  },
-  emailLink: {
-    color: colors.teal,
-    fontWeight: '900',
-    textAlign: 'center'
+    fontSize: 14,
+    lineHeight: 21
   }
 });

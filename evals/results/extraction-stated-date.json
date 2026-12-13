@@ -1,0 +1,2899 @@
+{
+  "date": "2026-12-13",
+  "today": "2026-03-10",
+  "summaries": [
+    {
+      "model": "openai/gpt6_luna",
+      "cases": 25,
+      "errors": 0,
+      "fieldAccuracy": 1,
+      "perfectCases": 25,
+      "perField": {
+        "name": 1,
+        "company": 1,
+        "role": 1,
+        "email": 1,
+        "followUpDate": 1,
+        "intent": 1,
+        "seniority": 1
+      },
+      "hallucinations": 0,
+      "unclearNamesFlagged": "3/3",
+      "p50Ms": 3018,
+      "p95Ms": 7167,
+      "totalCost": 0.007401,
+      "costPerCapture": 0.00029603999999999996
+    },
+    {
+      "model": "aws/claude5_5_sonnet",
+      "cases": 25,
+      "errors": 0,
+      "fieldAccuracy": 0.9142857142857143,
+      "perfectCases": 10,
+      "perField": {
+        "name": 1,
+        "company": 1,
+        "role": 1,
+        "email": 1,
+        "followUpDate": 0.4,
+        "intent": 1,
+        "seniority": 1
+      },
+      "hallucinations": 0,
+      "unclearNamesFlagged": "3/3",
+      "p50Ms": 7758,
+      "p95Ms": 9473,
+      "totalCost": 0.32350120000000004,
+      "costPerCapture": 0.012940048000000003
+    },
+    {
+      "model": "aws/claude5_5_haiku",
+      "cases": 25,
+      "errors": 0,
+      "fieldAccuracy": 0.9771428571428571,
+      "perfectCases": 21,
+      "perField": {
+        "name": 1,
+        "company": 1,
+        "role": 0.96,
+        "email": 1,
+        "followUpDate": 0.92,
+        "intent": 1,
+        "seniority": 0.96
+      },
+      "hallucinations": 0,
+      "unclearNamesFlagged": "3/3",
+      "p50Ms": 6380,
+      "p95Ms": 7666,
+      "totalCost": 0.0198881,
+      "costPerCapture": 0.0007955239999999999
+    }
+  ],
+  "runs": {
+    "openai/gpt6_luna": [
+      {
+        "id": "stripe-recruiter",
+        "ms": 7167,
+        "cost": 0,
+        "extracted": {
+          "name": "Sarah Kim",
+          "company": "Stripe",
+          "role": "Senior Technical Recruiter",
+          "email": "sarah.kim@stripe.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-13",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "You met Sarah Kim at the Stripe booth. She was a senior technical recruiter on the payments infrastructure team.",
+          "keyDetails": [
+            "Stripe was hiring new grad backend engineers.",
+            "She asked you to email her on Friday.",
+            "She asked you to mention your distributed systems project."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "microsoft-mentor",
+        "ms": 5747,
+        "cost": 0,
+        "extracted": {
+          "name": "Daniel Abebe",
+          "company": "Microsoft",
+          "role": "Engineering Manager",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-16",
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the conference; he managed engineering on Microsoft’s Azure storage team and offered to help with your interview preparation and resume.",
+          "keyDetails": [
+            "He was an engineering manager on Microsoft’s Azure storage team.",
+            "He offered to do a mock interview with you.",
+            "He offered to give you feedback on your resume.",
+            "He asked you to ping him on LinkedIn next Monday."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "snowflake-partial-name",
+        "ms": 5662,
+        "cost": 0.0003152,
+        "extracted": {
+          "name": "Raj Venkat something",
+          "company": "Snowflake",
+          "role": "Product Manager",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "mid",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the conference and discussed Snowflake’s data marketplace. He mentioned a possible summer PM intern opening and said you should apply by March 31.",
+          "keyDetails": [
+            "He works in product at Snowflake.",
+            "You discussed Snowflake’s data marketplace.",
+            "He said a summer PM intern role might open.",
+            "He said you should apply by March 31."
+          ],
+          "uncertainFields": [
+            "name"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "stanford-collaborator",
+        "ms": 3620,
+        "cost": 0.00031170000000000004,
+        "extracted": {
+          "name": "Elena Rossi",
+          "company": "Stanford",
+          "role": "PhD Student",
+          "email": "erossi@stanford.edu",
+          "linkedin": null,
+          "followUpDate": "2026-03-11",
+          "intentTag": "collaborator",
+          "estimatedSeniority": "junior",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "You chatted with Elena Rossi, a Stanford PhD student working on robot grasping, and discussed collaborating on a dataset for the ICRA workshop.",
+          "keyDetails": [
+            "She is a PhD student at Stanford.",
+            "She works on robot grasping.",
+            "You discussed collaborating on a dataset for the ICRA workshop.",
+            "Her email is erossi@stanford.edu."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "techcrunch-amplifier",
+        "ms": 3760,
+        "cost": 0.0002872,
+        "extracted": {
+          "name": "Marcus Lee",
+          "company": "TechCrunch",
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-24",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "unknown",
+          "companyTier": "unknown",
+          "contextSnippet": "You met Marcus Lee, who wrote for TechCrunch and covered developer tools. He offered to look at your open-source launch and possibly feature it.",
+          "keyDetails": [
+            "Marcus wrote for TechCrunch and covered developer tools.",
+            "He offered to take a look if you launched the open-source version.",
+            "He said he might feature it.",
+            "He suggested there was no rush and you could reach out in two weeks."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "asu-peer",
+        "ms": 5419,
+        "cost": 0.0003039,
+        "extracted": {
+          "name": "Aisha Mohammed",
+          "company": "Arizona State University",
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Compared internship searches and booth notes with you; she was another ASU computer science master's student.",
+          "keyDetails": [
+            "She was pursuing a computer science master's degree at ASU.",
+            "She was looking for internships.",
+            "You swapped notes on which booths were worth visiting."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "datadog-spelled-email",
+        "ms": 2926,
+        "cost": 0.00034480000000000003,
+        "extracted": {
+          "name": "Tom Becker",
+          "company": "Datadog",
+          "role": "Staff Site Reliability Engineer",
+          "email": "tom.becker@datadoghq.com",
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "You met Tom Becker from Datadog, who offered to forward your resume to the hiring manager for an SRE internship.",
+          "keyDetails": [
+            "Tom offered to forward your resume to the hiring manager.",
+            "The opportunity is for an SRE internship."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "nvidia-booth-hint",
+        "ms": 3010,
+        "cost": 0.0002878,
+        "extracted": {
+          "name": "Grace Liu",
+          "company": "Nvidia",
+          "role": "Deep Learning Solutions Architect",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-20",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the Nvidia booth and explained the inference stack. She mentioned new grad roles opening in the fall and asked you to check back on the 20th.",
+          "keyDetails": [
+            "Explained the inference stack to you.",
+            "Said new grad roles would open in the fall.",
+            "Asked you to check back on the 20th."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "intercom-spelled-name",
+        "ms": 2733,
+        "cost": 0.0003381,
+        "extracted": {
+          "name": "Siobhan Murphy",
+          "company": "Intercom",
+          "role": "VP of Engineering",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-12",
+          "intentTag": "mentor",
+          "estimatedSeniority": "vp",
+          "companyTier": "growth",
+          "contextSnippet": "Met you at an event and offered to chat about career growth.",
+          "keyDetails": [
+            "She is VP of Engineering at Intercom.",
+            "She said there were no open roles at the time.",
+            "She was happy to chat about career growth.",
+            "She asked you to email her on Thursday."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "google-two-people",
+        "ms": 3918,
+        "cost": 0.000346,
+        "extracted": {
+          "name": "Kevin Osei",
+          "company": "Google",
+          "role": "Software Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "mid",
+          "companyTier": "big_tech",
+          "contextSnippet": "You met Kevin at the Google booth and spoke mostly with him about his work on YouTube’s recommendations team.",
+          "keyDetails": [
+            "Kevin worked on YouTube’s recommendations team.",
+            "He offered to refer you for the STEP internship.",
+            "He asked you to send your resume by Thursday, March 12, 2026.",
+            "His manager Lisa was also there, but you mostly talked with Kevin."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "amazon-no-name",
+        "ms": 2386,
+        "cost": 0.0003122,
+        "extracted": {
+          "name": "",
+          "company": "Amazon",
+          "role": "Hardware Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "You met her at the Amazon Robotics booth. She worked on the fulfillment center automation team as a hardware engineer and suggested you apply online and mention the booth.",
+          "keyDetails": [
+            "She worked on Amazon's fulfillment center automation team.",
+            "She was a hardware engineer.",
+            "She suggested you apply online.",
+            "She asked you to mention the Amazon Robotics booth in your application."
+          ],
+          "uncertainFields": [
+            "name"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "loomwise-ceo",
+        "ms": 2728,
+        "cost": 0.0002825,
+        "extracted": {
+          "name": "Arjun Mehta",
+          "company": "Loomwise",
+          "role": "CEO",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-14",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "c-suite",
+          "companyTier": "startup",
+          "contextSnippet": "You met Arjun Mehta, CEO of Loomwise, a five-person seed-stage startup building AI note-taking for nurses. He was looking for a founding engineer and suggested grabbing coffee.",
+          "keyDetails": [
+            "Loomwise is building AI note-taking for nurses.",
+            "The company is seed stage and has five people.",
+            "Arjun is looking for a founding engineer.",
+            "He suggested grabbing coffee and asked you to text him this Saturday."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "mayo-deadline-vs-followup",
+        "ms": 2156,
+        "cost": 0.0003318,
+        "extracted": {
+          "name": "Dr. Hannah Weiss",
+          "company": "Mayo Clinic",
+          "role": "Director of Clinical Data Science",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-18",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "director",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "You discussed your healthcare ML research with Dr. Hannah Weiss. She suggested you apply to Mayo Clinic’s summer fellowship and asked you to send her your paper.",
+          "keyDetails": [
+            "You discussed your healthcare ML research.",
+            "She suggested you apply to Mayo Clinic’s summer fellowship.",
+            "The fellowship deadline is April 15.",
+            "She asked you to send her your paper by March 18."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "mercadolibre-accents",
+        "ms": 2281,
+        "cost": 0.0003009,
+        "extracted": {
+          "name": "José Álvarez",
+          "company": "Mercado Libre",
+          "role": "Senior Backend Engineer",
+          "email": "jose.alvarez@mercadolibre.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-16",
+          "intentTag": "collaborator",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "You met José Álvarez at the payments talk. He wanted to collaborate with you on an open-source fraud detection library.",
+          "keyDetails": [
+            "He was visiting from Buenos Aires.",
+            "He worked as a Senior Backend Engineer at Mercado Libre.",
+            "He wanted to collaborate with you on an open-source fraud detection library.",
+            "He was flying back Friday and asked you to reach out Monday the 16th."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "meta-numeric-date",
+        "ms": 3369,
+        "cost": 0.0003147,
+        "extracted": {
+          "name": "Chloe Dubois",
+          "company": "Meta",
+          "role": "Recruiter",
+          "email": "cdubois@meta.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-23",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "You met Chloe Dubois, a Meta recruiter for university infrastructure recruiting. She said new grad production engineering applications would open on March 23 and asked you to email her that day.",
+          "keyDetails": [
+            "She recruits university candidates for infrastructure at Meta.",
+            "New grad production engineering applications open on March 23, 2026.",
+            "She asked you to email her on March 23 at cdubois@meta.com."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "sequoia-investor",
+        "ms": 3115,
+        "cost": 0.00030480000000000004,
+        "extracted": {
+          "name": "Priyanka Shah",
+          "company": "Sequoia",
+          "role": "Partner",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "amplifier",
+          "estimatedSeniority": "director",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the conference and said she’d like to see a Ghosty demo in a couple of months.",
+          "keyDetails": [
+            "She is a partner at Sequoia.",
+            "She invests in developer tools.",
+            "She’d like to see a Ghosty demo in a couple of months.",
+            "She asked you to follow up in May."
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "georgia-tech-professor",
+        "ms": 2350,
+        "cost": 0.00039820000000000003,
+        "extracted": {
+          "name": "Alan Okonkwo",
+          "company": "Georgia Tech",
+          "role": "Professor",
+          "email": "aokonkwo@gatech.edu",
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "You met Professor Alan Okonkwo from Georgia Tech, where he teaches computer vision. He offered to read your statement of purpose.",
+          "keyDetails": [
+            "He teaches a computer vision course at Georgia Tech.",
+            "He gave you advice about grad school applications.",
+            "He offered to read your statement of purpose when it is ready.",
+            "He said to email him at aokonkwo@gatech.edu."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "shopify-terse-note",
+        "ms": 3549,
+        "cost": 0.0003865,
+        "extracted": {
+          "name": "Ben Carter",
+          "company": "Shopify",
+          "role": "Frontend dev",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-17",
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "enterprise",
+          "contextSnippet": "You met Ben Carter from Shopify, who liked your React Native project.",
+          "keyDetails": [
+            "Ben worked as a frontend dev at Shopify.",
+            "He liked your React Native project.",
+            "He asked you to follow up on March 17."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "spotify-user-distractor",
+        "ms": 2765,
+        "cost": 0.0002998,
+        "extracted": {
+          "name": "Olivia Grant",
+          "company": "Spotify",
+          "role": "Data Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-18",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "unknown",
+          "companyTier": "enterprise",
+          "contextSnippet": "You told Olivia about your Intel internship and capstone. She said Spotify wasn’t hiring interns this cycle and offered to introduce you to someone on the ML team.",
+          "keyDetails": [
+            "Worked on Spotify’s podcast analytics team.",
+            "Said Spotify was not hiring interns this cycle.",
+            "Offered to introduce you to someone on the ML team.",
+            "You told her about your Intel internship last summer and your capstone."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "block-role-not-hiring-news",
+        "ms": 2913,
+        "cost": 0.0003427,
+        "extracted": {
+          "name": "Wei Zhang",
+          "company": "Block",
+          "role": "Engineering Manager",
+          "email": "weizhang@block.xyz",
+          "linkedin": null,
+          "followUpDate": "2026-03-11",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "You met Wei Zhang, an engineering manager for Block’s payments team, which he described as the Cash App side. He was the hiring manager for two backend intern openings this summer.",
+          "keyDetails": [
+            "He was hiring two backend interns for this summer.",
+            "He was the hiring manager for the openings.",
+            "He asked you to email him tomorrow."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "coffee-line-no-company",
+        "ms": 3018,
+        "cost": 0.0003388,
+        "extracted": {
+          "name": "Fatima",
+          "company": null,
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "unknown",
+          "contextSnippet": "You chatted with Fatima about hiking trails in Sedona while waiting in the coffee line.",
+          "keyDetails": [
+            "You talked about hiking trails in Sedona.",
+            "She worked in cybersecurity, but you did not learn where.",
+            "You did not exchange contact information."
+          ],
+          "uncertainFields": [
+            "name",
+            "company",
+            "role"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "databricks-misheard",
+        "ms": 7177,
+        "cost": 0.0002894,
+        "extracted": {
+          "name": "Nina Patel",
+          "company": "Databricks",
+          "role": "Solutions Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-13",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "growth",
+          "contextSnippet": "You spoke with Nina Patel about Databricks' new grad solutions engineering program.",
+          "keyDetails": [
+            "Nina said Databricks is growing fast.",
+            "The company has a new grad solutions engineering program.",
+            "Applications are open through April.",
+            "Nina asked you to get back to her Friday."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "figma-linkedin",
+        "ms": 2105,
+        "cost": 0.0002998,
+        "extracted": {
+          "name": "Carlos Mendez",
+          "company": "Figma",
+          "role": "Senior UX Researcher",
+          "email": null,
+          "linkedin": "linkedin.com/in/carlosmendezux",
+          "followUpDate": "2026-03-25",
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "growth",
+          "contextSnippet": "Met you at the conference and offered to give feedback on your portfolio.",
+          "keyDetails": [
+            "He was a Senior UX Researcher at Figma.",
+            "He asked you to connect with him on LinkedIn.",
+            "He offered to give feedback on your portfolio.",
+            "He asked you to follow up on March 25."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "apple-new-grad",
+        "ms": 3333,
+        "cost": 0.0003367,
+        "extracted": {
+          "name": "Lily Chen",
+          "company": "Apple",
+          "role": "Software Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "mentor",
+          "estimatedSeniority": "junior",
+          "companyTier": "big_tech",
+          "contextSnippet": "You met Lily Chen, a new-grad software engineer on Apple’s Maps team. She shared tips about the interview loop based on going through the same internship pipeline you’re in.",
+          "keyDetails": [
+            "Recently started as a new-grad software engineer at Apple.",
+            "Works on the Maps team.",
+            "Went through the same internship pipeline you’re in.",
+            "Shared tips about the interview loop."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "code-for-america-nonprofit",
+        "ms": 2848,
+        "cost": 0.0003275,
+        "extracted": {
+          "name": "James Whitfield",
+          "company": "Code for America",
+          "role": "Program Director",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-11",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "director",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met you at the conference and discussed Code for America's civic tech fellowship. He thought your accessibility project could be a good fit.",
+          "keyDetails": [
+            "He was a program director at Code for America.",
+            "Code for America ran a civic tech fellowship.",
+            "He thought your accessibility project fit the fellowship well.",
+            "He was scheduled to be at the career fair again tomorrow; you planned to meet at booth 42 at 2 p.m."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      }
+    ],
+    "aws/claude5_5_sonnet": [
+      {
+        "id": "stripe-recruiter",
+        "ms": 9422,
+        "cost": 0,
+        "extracted": {
+          "name": "Sarah Kim",
+          "company": "Stripe",
+          "role": "Senior Technical Recruiter",
+          "email": "sarah.kim@stripe.com",
+          "linkedin": null,
+          "followUpDate": "2026-12-18",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "growth",
+          "contextSnippet": "Met you at the Stripe booth, where she explained that her team is hiring. She asked you to email her on Friday.",
+          "keyDetails": [
+            "Works on the payments infrastructure team at Stripe",
+            "Team is hiring new grad backend engineers",
+            "Asked you to email her on Friday at sarah.kim@stripe.com",
+            "Asked you to mention your distributed systems project in the email"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "microsoft-mentor",
+        "ms": 9423,
+        "cost": 0,
+        "extracted": {
+          "name": "Daniel Abebe",
+          "company": "Microsoft",
+          "role": "Engineering Manager",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-14",
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you and learned he manages on the Azure storage team at Microsoft. He offered to do a mock interview with you and give feedback on your resume.",
+          "keyDetails": [
+            "Engineering manager on the Azure storage team at Microsoft",
+            "Offered to run a mock interview with you",
+            "Offered to give feedback on your resume",
+            "Asked you to ping him on LinkedIn next Monday"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "snowflake-partial-name",
+        "ms": 7758,
+        "cost": 0.013888600000000001,
+        "extracted": {
+          "name": "Raj Venkat",
+          "company": "Snowflake",
+          "role": "Product Manager",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "mid",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the conference and talked about Snowflake's data marketplace. He mentioned a possible summer PM intern opening.",
+          "keyDetails": [
+            "Last name heard as 'Venkat something', so it may be incomplete or wrong",
+            "Works in product at Snowflake",
+            "You discussed the Snowflake data marketplace",
+            "Snowflake may open a summer PM intern role",
+            "He said you should apply by March 31st"
+          ],
+          "uncertainFields": [
+            "name"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "stanford-collaborator",
+        "ms": 6626,
+        "cost": 0.0174306,
+        "extracted": {
+          "name": "Elena Rossi",
+          "company": "Stanford",
+          "role": "PhD Student",
+          "email": "erossi@stanford.edu",
+          "linkedin": null,
+          "followUpDate": "2026-12-13",
+          "intentTag": "collaborator",
+          "estimatedSeniority": "junior",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met you and talked about collaborating on a dataset for the ICRA workshop. She works on robot grasping.",
+          "keyDetails": [
+            "Works on robot grasping research",
+            "You discussed collaborating on a dataset for the ICRA workshop",
+            "Email is erossi@stanford.edu",
+            "She asked you to follow up tomorrow to set up a call"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "techcrunch-amplifier",
+        "ms": 8364,
+        "cost": 0.016447200000000002,
+        "extracted": {
+          "name": "Marcus Lee",
+          "company": "TechCrunch",
+          "role": "Writer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-26",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "unknown",
+          "companyTier": "unknown",
+          "contextSnippet": "Met you at the event; he writes for TechCrunch and covers developer tools. He offered to look at your open source launch and possibly feature it.",
+          "keyDetails": [
+            "Writes for TechCrunch and covers developer tools",
+            "Said he'd be happy to look at the open source version if you launch it",
+            "Might feature it after reviewing",
+            "No rush; suggested you reach out in about two weeks"
+          ],
+          "uncertainFields": [
+            "role"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "asu-peer",
+        "ms": 5419,
+        "cost": 0.0128348,
+        "extracted": {
+          "name": "Aisha Mohammed",
+          "company": "Arizona State University",
+          "role": "MS Computer Science student",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "peer",
+          "estimatedSeniority": "junior",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met you at the conference and talked about being fellow ASU computer science master's students. She was also looking for internships.",
+          "keyDetails": [
+            "Fellow ASU student pursuing a master's in computer science",
+            "Also looking for internships",
+            "You swapped notes on which booths are worth visiting",
+            "No specific follow-up was planned"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "datadog-spelled-email",
+        "ms": 6309,
+        "cost": 0.0099044,
+        "extracted": {
+          "name": "Tom Becker",
+          "company": "Datadog",
+          "role": "Staff Site Reliability Engineer",
+          "email": "tom.becker@datadoghq.com",
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the event, where he offered to forward your resume to the hiring manager for the SRE internship.",
+          "keyDetails": [
+            "Staff Site Reliability Engineer at Datadog",
+            "Asked you to send him your resume",
+            "Will forward your resume to the hiring manager for the SRE internship",
+            "Email shared: tom.becker@datadoghq.com"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "nvidia-booth-hint",
+        "ms": 7732,
+        "cost": 0.014399,
+        "extracted": {
+          "name": "Grace Liu",
+          "company": "Nvidia",
+          "role": "Deep Learning Solutions Architect",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-20",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the Nvidia booth, where she explained the inference stack. She said new grad roles open in the fall.",
+          "keyDetails": [
+            "Explained the inference stack to you",
+            "Said Nvidia has new grad roles opening in the fall",
+            "Asked you to check back with her on the 20th"
+          ],
+          "uncertainFields": [
+            "company"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "intercom-spelled-name",
+        "ms": 7895,
+        "cost": 0.012324400000000001,
+        "extracted": {
+          "name": "Siobhan Murphy",
+          "company": "Intercom",
+          "role": "VP of Engineering",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-17",
+          "intentTag": "mentor",
+          "estimatedSeniority": "vp",
+          "companyTier": "growth",
+          "contextSnippet": "Met you at the event, where she said Intercom has no open roles right now but she's happy to chat about career growth.",
+          "keyDetails": [
+            "She spelled her name out as S-I-O-B-H-A-N Murphy",
+            "She is VP of Engineering at Intercom",
+            "Intercom has no open roles right now",
+            "She offered to chat about career growth",
+            "She asked you to email her on Thursday"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "google-two-people",
+        "ms": 6336,
+        "cost": 0.0138402,
+        "extracted": {
+          "name": "Kevin Osei",
+          "company": "Google",
+          "role": "Software Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "mid",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the Google booth, where he said he would refer you for the STEP internship if you send your resume by Thursday.",
+          "keyDetails": [
+            "Works on YouTube's recommendations team",
+            "Offered to refer you for the Google STEP internship",
+            "You need to send your resume by Thursday",
+            "His manager Lisa was also at the booth, but you mostly talked to Kevin"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "amazon-no-name",
+        "ms": 5456,
+        "cost": 0.014619,
+        "extracted": {
+          "name": "",
+          "company": "Amazon Robotics",
+          "role": "Hardware Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the Amazon Robotics booth. She told you to apply online and mention the booth.",
+          "keyDetails": [
+            "Met at the Amazon Robotics booth",
+            "Works on the fulfillment center automation team",
+            "Hardware engineer",
+            "Told you to apply online and mention the booth",
+            "You didn't catch her name"
+          ],
+          "uncertainFields": [
+            "name"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "loomwise-ceo",
+        "ms": 11211,
+        "cost": 0.0128634,
+        "extracted": {
+          "name": "Arjun Mehta",
+          "company": "Loomwise",
+          "role": "CEO",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-19",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "c-suite",
+          "companyTier": "startup",
+          "contextSnippet": "Met you as the CEO of Loomwise, a seed-stage startup building AI note taking for nurses. He is looking for a founding engineer and wants to grab coffee with you.",
+          "keyDetails": [
+            "Loomwise builds AI note taking for nurses",
+            "Seed stage with a team of five people",
+            "Looking for a founding engineer",
+            "Wants to grab coffee and asked you to text him at 480-555-0199 this Saturday"
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "mayo-deadline-vs-followup",
+        "ms": 8667,
+        "cost": 0.0115412,
+        "extracted": {
+          "name": "Hannah Weiss",
+          "company": "Mayo Clinic",
+          "role": "Director of Clinical Data Science",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-18",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "director",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Discussed your healthcare ML research with her and she suggested you apply to Mayo Clinic's summer fellowship. She asked you to send her your paper by March 18.",
+          "keyDetails": [
+            "Dr. Weiss is Director of Clinical Data Science at Mayo Clinic",
+            "She suggested you apply to their summer fellowship",
+            "The fellowship application deadline is April 15",
+            "She asked you to send her your paper by March 18",
+            "You discussed your healthcare ML research"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "mercadolibre-accents",
+        "ms": 7064,
+        "cost": 0.012973400000000001,
+        "extracted": {
+          "name": "José Álvarez",
+          "company": "Mercado Libre",
+          "role": "Senior Backend Engineer",
+          "email": "jose.alvarez@mercadolibre.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-16",
+          "intentTag": "collaborator",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the payments talk, where he said he wants to collaborate with you on an open source fraud detection library. He is based in Buenos Aires.",
+          "keyDetails": [
+            "Senior backend engineer at Mercado Libre, based in Buenos Aires",
+            "Attended the payments talk",
+            "Wants to collaborate on an open source fraud detection library",
+            "Flying back to Buenos Aires on Friday",
+            "Asked you to reach out on Monday the 16th"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "meta-numeric-date",
+        "ms": 8513,
+        "cost": 0.015708,
+        "extracted": {
+          "name": "Chloe Dubois",
+          "company": "Meta",
+          "role": "University Recruiter",
+          "email": "cdubois@meta.com",
+          "linkedin": null,
+          "followUpDate": "2027-03-23",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you as a Meta university recruiter focused on infrastructure. She asked you to email her when new grad applications open on 3/23.",
+          "keyDetails": [
+            "Handles university recruiting for infrastructure at Meta",
+            "New grad production engineering applications open on 3/23",
+            "She asked you to email her on the day applications open",
+            "Her email is cdubois@meta.com"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "sequoia-investor",
+        "ms": 8619,
+        "cost": 0.0193534,
+        "extracted": {
+          "name": "Priyanka Shah",
+          "company": "Sequoia",
+          "role": "Partner",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2027-05-01",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "vp",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you and learned she is a partner at Sequoia who invests in developer tools. She said she'd like to see a demo of Ghosty.",
+          "keyDetails": [
+            "Partner at Sequoia",
+            "Invests in developer tools",
+            "Wants to see a demo of Ghosty if you have one in a couple of months",
+            "Asked you to follow up in May"
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "georgia-tech-professor",
+        "ms": 5871,
+        "cost": 0.0122078,
+        "extracted": {
+          "name": "Alan Okonkwo",
+          "company": "Georgia Tech",
+          "role": "Professor",
+          "email": "aokonkwo@gatech.edu",
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met you and talked with Professor Okonkwo, who teaches computer vision at Georgia Tech. He gave you advice on grad school applications and offered to read your statement of purpose.",
+          "keyDetails": [
+            "Teaches the computer vision course at Georgia Tech",
+            "Gave you great advice about grad school applications",
+            "Offered to read your statement of purpose",
+            "Asked you to email your statement of purpose to aokonkwo@gatech.edu when it's ready"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "shopify-terse-note",
+        "ms": 7478,
+        "cost": 0.0151096,
+        "extracted": {
+          "name": "Ben Carter",
+          "company": "Shopify",
+          "role": "Frontend Developer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2027-03-17",
+          "intentTag": "peer",
+          "estimatedSeniority": "mid",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the event, where Ben, a frontend developer at Shopify, liked your React Native project. He asked you to follow up on 3/17.",
+          "keyDetails": [
+            "Works as a frontend developer at Shopify",
+            "Liked your React Native project",
+            "Asked you to follow up on 3/17"
+          ],
+          "uncertainFields": [
+            "followUpDate",
+            "estimatedSeniority"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "spotify-user-distractor",
+        "ms": 7572,
+        "cost": 0.0150392,
+        "extracted": {
+          "name": "Olivia Grant",
+          "company": "Spotify",
+          "role": "Data Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2027-03-18",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "mid",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you and talked about your Intel internship and capstone. She offered to introduce you to someone on Spotify's ML team.",
+          "keyDetails": [
+            "Works on the podcast analytics team at Spotify",
+            "Spotify is not hiring interns this cycle",
+            "Offered to introduce you to someone on the ML team",
+            "You shared your Intel internship from last summer and your capstone",
+            "She asked you to message her on March 18th"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "block-role-not-hiring-news",
+        "ms": 9473,
+        "cost": 0.0138358,
+        "extracted": {
+          "name": "Wei Zhang",
+          "company": "Block",
+          "role": "Engineering Manager, Payments",
+          "email": "weizhang@block.xyz",
+          "linkedin": null,
+          "followUpDate": "2026-12-13",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you and learned he is the hiring manager for two backend intern openings on the Cash App payments team at Block. He asked you to email him the next day.",
+          "keyDetails": [
+            "Engineering manager for the payments team at Block, on the Cash App side",
+            "Hiring two backend interns this summer",
+            "He is the hiring manager for these internships",
+            "Asked you to email him tomorrow at weizhang@block.xyz"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "coffee-line-no-company",
+        "ms": 6069,
+        "cost": 0.0143858,
+        "extracted": {
+          "name": "Fatima",
+          "company": null,
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "unknown",
+          "contextSnippet": "Chatted with you about hiking trails in Sedona while waiting in the coffee line. She works in cybersecurity.",
+          "keyDetails": [
+            "Met in the coffee line",
+            "Talked about hiking trails in Sedona",
+            "Works in cybersecurity, but you didn't note her company",
+            "You didn't exchange contact info"
+          ],
+          "uncertainFields": [
+            "name",
+            "company",
+            "role"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "databricks-misheard",
+        "ms": 8795,
+        "cost": 0.0165,
+        "extracted": {
+          "name": "Nina Patel",
+          "company": "Databricks",
+          "role": "Solutions Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-18",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "mid",
+          "companyTier": "growth",
+          "contextSnippet": "Spoke with you about Databricks' new grad solutions engineering program. She asked you to get back to her on Friday.",
+          "keyDetails": [
+            "Works as a Solutions Engineer at Databricks",
+            "Said the company is growing fast",
+            "The new grad solutions engineering program accepts applications through April",
+            "You planned to get back to her on Friday"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "figma-linkedin",
+        "ms": 8481,
+        "cost": 0.0113014,
+        "extracted": {
+          "name": "Carlos Mendez",
+          "company": "Figma",
+          "role": "Senior UX Researcher",
+          "email": null,
+          "linkedin": "linkedin.com/in/carlosmendezux",
+          "followUpDate": "2026-12-25",
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "growth",
+          "contextSnippet": "Met you and he offered to give feedback on your portfolio. He suggested connecting on LinkedIn and following up on the 25th.",
+          "keyDetails": [
+            "Senior UX researcher at Figma",
+            "Offered to give feedback on your portfolio",
+            "Asked you to connect on LinkedIn (linkedin.com/in/carlosmendezux)",
+            "Follow-up to happen on the 25th"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "apple-new-grad",
+        "ms": 5506,
+        "cost": 0.0157894,
+        "extracted": {
+          "name": "Lily Chen",
+          "company": "Apple",
+          "role": "Software Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "mentor",
+          "estimatedSeniority": "junior",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you and learned she recently started as a new grad software engineer on the Apple Maps team. She went through the same internship pipeline you're in and shared interview loop tips.",
+          "keyDetails": [
+            "Recently started as a new grad Software Engineer at Apple",
+            "Works on the Maps team",
+            "Went through the same internship pipeline you're in",
+            "Gave you tips on the interview loop",
+            "No follow-up needed beyond connecting"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "code-for-america-nonprofit",
+        "ms": 7879,
+        "cost": 0.011204600000000002,
+        "extracted": {
+          "name": "James Whitfield",
+          "company": "Code for America",
+          "role": "Program Director",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-13",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "director",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met you at the career fair, where he said your accessibility project fits well with Code for America's civic tech fellowship. He invited you to meet him at booth 42 tomorrow at 2pm.",
+          "keyDetails": [
+            "Runs the civic tech fellowship at Code for America",
+            "Thinks your accessibility project is a good fit for the fellowship",
+            "Will be at the career fair again tomorrow",
+            "Meet him at booth 42 at 2pm"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      }
+    ],
+    "aws/claude5_5_haiku": [
+      {
+        "id": "stripe-recruiter",
+        "ms": 7338,
+        "cost": 0,
+        "extracted": {
+          "name": "Sarah Kim",
+          "company": "Stripe",
+          "role": "Senior Technical Recruiter",
+          "email": "sarah.kim@stripe.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-13",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "growth",
+          "contextSnippet": "Met you at the Stripe booth, where she described openings for new grad backend engineers. She asked you to email her on Friday and mention your distributed systems project.",
+          "keyDetails": [
+            "Senior technical recruiter on Stripe's payments infrastructure team",
+            "Hiring new grad backend engineers",
+            "Asked you to email her on Friday at sarah.kim@stripe.com",
+            "Asked you to mention the distributed systems project in your email"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "microsoft-mentor",
+        "ms": 6681,
+        "cost": 0,
+        "extracted": {
+          "name": "Daniel Abebe",
+          "company": "Microsoft",
+          "role": "Engineering Manager, Azure Storage",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-16",
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the conference and was very friendly. He offered to do a mock interview with you and give feedback on your resume.",
+          "keyDetails": [
+            "Engineering manager on Microsoft's Azure storage team",
+            "Offered to do a mock interview with you",
+            "Offered to give feedback on your resume",
+            "Asked you to ping him on LinkedIn next Monday"
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "snowflake-partial-name",
+        "ms": 5665,
+        "cost": 0.0007647999999999999,
+        "extracted": {
+          "name": "Raj Venkat",
+          "company": "Snowflake",
+          "role": "Product Manager",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you and discussed Snowflake's data marketplace. He said Snowflake might open a summer PM intern role.",
+          "keyDetails": [
+            "Works in product at Snowflake as a product manager",
+            "Discussed Snowflake's data marketplace with you",
+            "Said a summer PM intern role may open up at Snowflake",
+            "Advised you to apply by March 31"
+          ],
+          "uncertainFields": [
+            "name"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "stanford-collaborator",
+        "ms": 6321,
+        "cost": 0.0009111,
+        "extracted": {
+          "name": "Elena Rossi",
+          "company": "Stanford University",
+          "role": "PhD Student",
+          "email": "erossi@stanford.edu",
+          "linkedin": null,
+          "followUpDate": "2026-03-11",
+          "intentTag": "collaborator",
+          "estimatedSeniority": "unknown",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Chatted with Elena at the event about her PhD research on robot grasping at Stanford. You discussed working together on a dataset for the ICRA workshop.",
+          "keyDetails": [
+            "PhD student at Stanford working on robot grasping",
+            "You discussed collaborating on a dataset for the ICRA workshop",
+            "You planned to follow up tomorrow to set up a call"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": false
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "techcrunch-amplifier",
+        "ms": 7666,
+        "cost": 0.0010263,
+        "extracted": {
+          "name": "Marcus Lee",
+          "company": "TechCrunch",
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-24",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "unknown",
+          "companyTier": "unknown",
+          "contextSnippet": "Marcus Lee, who writes for TechCrunch and covers developer tools, told you he'd be happy to take a look at the open source version of Ghosty. He said he might feature it if you launch it.",
+          "keyDetails": [
+            "Writes for TechCrunch and covers developer tools",
+            "Offered to look at the open source version of Ghosty and possibly feature it",
+            "Said there's no rush and suggested reaching out in about two weeks"
+          ],
+          "uncertainFields": [
+            "role",
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "asu-peer",
+        "ms": 7198,
+        "cost": 0.0008344,
+        "extracted": {
+          "name": "Aisha Mohammed",
+          "company": "Arizona State University",
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Talked with you at the conference and swapped notes on which booths are worth visiting. She was also pursuing a computer science master's and looking for internships, like you.",
+          "keyDetails": [
+            "Is also doing a computer science master's at Arizona State University",
+            "Is also looking for internships, the same goal as yours",
+            "You exchanged tips on which booths are worth visiting"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "datadog-spelled-email",
+        "ms": 6045,
+        "cost": 0.000981,
+        "extracted": {
+          "name": "Tom Becker",
+          "company": "Datadog",
+          "role": "Staff Site Reliability Engineer",
+          "email": "tom.becker@datadoghq.com",
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the conference and offered to forward your resume to the hiring manager for an SRE internship. He asked you to send it to him directly.",
+          "keyDetails": [
+            "Staff site reliability engineer at Datadog",
+            "Offered to forward your resume to the hiring manager for the SRE internship",
+            "Asked you to send your resume to him by email"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "nvidia-booth-hint",
+        "ms": 5503,
+        "cost": 0.0008787,
+        "extracted": {
+          "name": "Grace Liu",
+          "company": "Nvidia",
+          "role": "Deep Learning Solutions Architect",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-20",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Spoke with Grace Liu, a deep learning solutions architect, who explained the inference stack to you. She mentioned that new grad roles are opening in the fall.",
+          "keyDetails": [
+            "Explained the inference stack to you",
+            "Said new grad roles are opening in the fall",
+            "Asked you to check back with her on the 20th"
+          ],
+          "uncertainFields": [
+            "company"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "intercom-spelled-name",
+        "ms": 7080,
+        "cost": 0.0008242,
+        "extracted": {
+          "name": "Siobhan Murphy",
+          "company": "Intercom",
+          "role": "VP of Engineering",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-12",
+          "intentTag": "mentor",
+          "estimatedSeniority": "vp",
+          "companyTier": "growth",
+          "contextSnippet": "Met you and said there are no open roles right now. She offered to chat with you about career growth.",
+          "keyDetails": [
+            "Spelled her name out letter by letter: S-I-O-B-H-A-N",
+            "VP of Engineering at Intercom",
+            "No open roles at the moment",
+            "Happy to chat about career growth",
+            "Asked you to email her on Thursday"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "google-two-people",
+        "ms": 6380,
+        "cost": 0.0007806,
+        "extracted": {
+          "name": "Kevin Osei",
+          "company": "Google",
+          "role": "Software Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the Google booth, where Kevin Osei, a software engineer on YouTube's recommendations team, offered to refer you for the STEP internship. His manager Lisa was also there, but you mostly spoke with Kevin.",
+          "keyDetails": [
+            "Works on YouTube's recommendations team at Google",
+            "Offered to refer you for the STEP internship",
+            "Referral depends on your sending your resume by Thursday",
+            "Manager Lisa was present at the booth"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "amazon-no-name",
+        "ms": 4573,
+        "cost": 0.0009435,
+        "extracted": {
+          "name": "",
+          "company": "Amazon Robotics",
+          "role": "Hardware Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "You spoke with her at the Amazon Robotics booth, and she said she works as a hardware engineer on the fulfillment center automation team. She told you to apply online and mention the booth.",
+          "keyDetails": [
+            "Works on the fulfillment center automation team as a hardware engineer",
+            "Told you to apply online and mention the booth conversation",
+            "You did not catch her name at the booth"
+          ],
+          "uncertainFields": [
+            "name"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "loomwise-ceo",
+        "ms": 10454,
+        "cost": 0.0008912,
+        "extracted": {
+          "name": "Arjun Mehta",
+          "company": "Loomwise",
+          "role": "CEO",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-14",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "c-suite",
+          "companyTier": "startup",
+          "contextSnippet": "Talked with you about Loomwise, a five-person seed-stage startup building AI note-taking for nurses. He was looking for a founding engineer and suggested getting coffee.",
+          "keyDetails": [
+            "Loomwise is a five-person, seed-stage startup",
+            "Builds AI note-taking for nurses",
+            "Is looking for a founding engineer",
+            "Wants to grab coffee and asked you to text him at 480-555-0199 this Saturday"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "mayo-deadline-vs-followup",
+        "ms": 5799,
+        "cost": 0.0006371,
+        "extracted": {
+          "name": "Dr. Hannah Weiss",
+          "company": "Mayo Clinic",
+          "role": "Director of Clinical Data Science",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "recruiting",
+          "estimatedSeniority": "director",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Discussed your healthcare ML research with you. She suggested you apply to Mayo Clinic's summer fellowship and asked you to send her your paper.",
+          "keyDetails": [
+            "Suggested you apply to Mayo Clinic's summer fellowship, with an April 15 deadline.",
+            "Asked you to send her your paper by March 18.",
+            "Your healthcare ML research was the main topic of the conversation."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "mercadolibre-accents",
+        "ms": 6627,
+        "cost": 0.000836,
+        "extracted": {
+          "name": "José Álvarez",
+          "company": "Mercado Libre",
+          "role": "Senior Backend Engineer",
+          "email": "jose.alvarez@mercadolibre.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-16",
+          "intentTag": "collaborator",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you at the conference while he was attending the payments talk. He proposed collaborating with you on an open source fraud detection library.",
+          "keyDetails": [
+            "Based in Buenos Aires and flying back on Friday",
+            "Wants to build an open source fraud detection library with you",
+            "Was at the conference for the payments talk",
+            "Asked you to reach out on Monday the 16th"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "meta-numeric-date",
+        "ms": 5501,
+        "cost": 0.0008922,
+        "extracted": {
+          "name": "Chloe Dubois",
+          "company": "Meta",
+          "role": null,
+          "email": "cdubois@meta.com",
+          "linkedin": null,
+          "followUpDate": "2026-03-23",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "big_tech",
+          "contextSnippet": "Spoke with you as a university recruiter at Meta for infrastructure teams. She told you that new grad production engineering applications open on 3/23.",
+          "keyDetails": [
+            "University recruiter at Meta focused on infrastructure",
+            "New grad production engineering applications open 3/23",
+            "Asked you to email her on 3/23 at cdubois@meta.com"
+          ],
+          "uncertainFields": [
+            "role"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": false,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "sequoia-investor",
+        "ms": 6450,
+        "cost": 0.0013497000000000001,
+        "extracted": {
+          "name": "Priyanka Shah",
+          "company": "Sequoia",
+          "role": "Partner",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-05-01",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "director",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you on the conference floor, where she said she invests in developer tools. She asked to see a Ghosty demo if you have one in a couple of months.",
+          "keyDetails": [
+            "Invests in developer tools",
+            "Would like to see a Ghosty demo in a couple of months",
+            "Asked you to follow up in May"
+          ],
+          "uncertainFields": [
+            "followUpDate",
+            "estimatedSeniority"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "georgia-tech-professor",
+        "ms": 5449,
+        "cost": 0.0007737999999999999,
+        "extracted": {
+          "name": "Alan Okonkwo",
+          "company": "Georgia Tech",
+          "role": "Professor",
+          "email": "aokonkwo@gatech.edu",
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "mentor",
+          "estimatedSeniority": "unknown",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met you at the conference and talked about grad school applications. He offered to read your statement of purpose.",
+          "keyDetails": [
+            "Teaches the computer vision course at Georgia Tech",
+            "Gave you advice on grad school applications",
+            "Offered to read your statement of purpose",
+            "Asked you to email him whenever the statement is ready"
+          ],
+          "uncertainFields": [
+            "estimatedSeniority"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "shopify-terse-note",
+        "ms": 6956,
+        "cost": 0.0008326,
+        "extracted": {
+          "name": "Ben Carter",
+          "company": "Shopify",
+          "role": "Frontend Developer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-17",
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "enterprise",
+          "contextSnippet": "Ben Carter talked with you at the conference and said he liked your React Native project.",
+          "keyDetails": [
+            "Works as a frontend developer at Shopify",
+            "Liked your React Native project",
+            "Note says to follow up on 3/17"
+          ],
+          "uncertainFields": [
+            "role",
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "spotify-user-distractor",
+        "ms": 5396,
+        "cost": 0.0007669,
+        "extracted": {
+          "name": "Olivia Grant",
+          "company": "Spotify",
+          "role": "Data Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-18",
+          "intentTag": "amplifier",
+          "estimatedSeniority": "unknown",
+          "companyTier": "enterprise",
+          "contextSnippet": "Talked with you about your Intel internship last summer and your capstone. She said Spotify isn't hiring interns this cycle but offered to introduce you to someone on its ML team.",
+          "keyDetails": [
+            "You told her about your Intel internship last summer and your capstone project.",
+            "She works as a data engineer on Spotify's podcast analytics team.",
+            "Spotify is not hiring interns this cycle, but she offered an introduction to someone on the ML team.",
+            "You planned to message her on March 18."
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "block-role-not-hiring-news",
+        "ms": 7081,
+        "cost": 0.0008809,
+        "extracted": {
+          "name": "Wei Zhang",
+          "company": "Block",
+          "role": "Engineering Manager, Payments",
+          "email": "weizhang@block.xyz",
+          "linkedin": null,
+          "followUpDate": "2026-03-11",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "senior",
+          "companyTier": "enterprise",
+          "contextSnippet": "Met you and mentioned that he manages the payments team at Block, on the Cash App side. He said he is the hiring manager for two backend internships this summer.",
+          "keyDetails": [
+            "Hiring two backend interns for the payments team this summer",
+            "He is the hiring manager for these internship roles",
+            "Asked you to email him tomorrow at weizhang@block.xyz"
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "coffee-line-no-company",
+        "ms": 5120,
+        "cost": 0.0007734,
+        "extracted": {
+          "name": "Fatima",
+          "company": null,
+          "role": null,
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "peer",
+          "estimatedSeniority": "unknown",
+          "companyTier": "unknown",
+          "contextSnippet": "Chatted with you while waiting in a coffee line about hiking trails in Sedona. She works in cybersecurity, but the company was not named.",
+          "keyDetails": [
+            "Talked with you about hiking trails in Sedona",
+            "Works in cybersecurity, employer not mentioned",
+            "No contact information was exchanged"
+          ],
+          "uncertainFields": [
+            "name",
+            "company"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": true
+        }
+      },
+      {
+        "id": "databricks-misheard",
+        "ms": 7096,
+        "cost": 0.0009135,
+        "extracted": {
+          "name": "Nina Patel",
+          "company": "Databricks",
+          "role": "Solutions Engineer",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-12-18",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "unknown",
+          "companyTier": "growth",
+          "contextSnippet": "Spoke with you at the conference about her role as a solutions engineer. She told you about the company's fast growth and its new grad solutions engineering program.",
+          "keyDetails": [
+            "Databricks is growing fast, according to her",
+            "The new grad solutions engineering program accepts applications through April",
+            "You planned to get back to her on Friday"
+          ],
+          "uncertainFields": [
+            "company"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": false,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "figma-linkedin",
+        "ms": 6008,
+        "cost": 0.0006382,
+        "extracted": {
+          "name": "Carlos Mendez",
+          "company": "Figma",
+          "role": "Senior UX Researcher",
+          "email": null,
+          "linkedin": "linkedin.com/in/carlosmendezux",
+          "followUpDate": "2026-03-25",
+          "intentTag": "mentor",
+          "estimatedSeniority": "senior",
+          "companyTier": "growth",
+          "contextSnippet": "Met Carlos Mendez, a senior UX researcher at Figma, at the conference. He offered to give feedback on your portfolio and asked you to connect on LinkedIn.",
+          "keyDetails": [
+            "Offered to give feedback on your portfolio",
+            "Asked you to connect on LinkedIn at linkedin.com/in/carlosmendezux",
+            "Said to follow up on the 25th"
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "apple-new-grad",
+        "ms": 6133,
+        "cost": 0.0009352,
+        "extracted": {
+          "name": "Lily Chen",
+          "company": "Apple",
+          "role": "Software Engineer, Maps",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": null,
+          "intentTag": "mentor",
+          "estimatedSeniority": "junior",
+          "companyTier": "big_tech",
+          "contextSnippet": "Met you at the conference and shared tips on the interview loop. She had gone through the same internship pipeline you are in.",
+          "keyDetails": [
+            "Recently started as a new grad software engineer at Apple on the Maps team",
+            "Went through the same internship pipeline you are currently in",
+            "Gave you tips on the interview loop",
+            "Said no follow-up is needed, just a connection"
+          ],
+          "uncertainFields": []
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      },
+      {
+        "id": "code-for-america-nonprofit",
+        "ms": 7189,
+        "cost": 0.0008228,
+        "extracted": {
+          "name": "James Whitfield",
+          "company": "Code for America",
+          "role": "Program Director",
+          "email": null,
+          "linkedin": null,
+          "followUpDate": "2026-03-11",
+          "intentTag": "recruiting",
+          "estimatedSeniority": "director",
+          "companyTier": "nonprofit_or_academic",
+          "contextSnippet": "Met James Whitfield, program director at Code for America, who runs a civic tech fellowship. He said your accessibility project fits well with the fellowship.",
+          "keyDetails": [
+            "Runs a civic tech fellowship at Code for America",
+            "Thinks your accessibility project fits the fellowship well",
+            "Will be at the career fair again tomorrow",
+            "Asked you to meet him at booth 42 at 2pm"
+          ],
+          "uncertainFields": [
+            "followUpDate"
+          ]
+        },
+        "score": {
+          "fields": {
+            "name": true,
+            "company": true,
+            "role": true,
+            "email": true,
+            "followUpDate": true,
+            "intent": true,
+            "seniority": true
+          },
+          "hallucinated": [],
+          "flaggedUncertainName": null
+        }
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -8,61 +9,125 @@ import {
   TextInput,
   View
 } from 'react-native';
-import { Search, WandSparkles, X } from 'lucide-react-native';
+import { Search, WandSparkles } from 'lucide-react-native';
 
-import { searchNetwork } from '../services/ghosty';
+import { useAppNavigation } from '../navigation/types';
+import { AIError, askNetwork, AskResult } from '../services/ai';
+import { useGhostyStore } from '../store/useGhostyStore';
 import { colors } from '../theme/colors';
-import { Contact, MeetingLog, NetworkSearchResult } from '../types';
+import { Contact, NetworkSearchResult } from '../types';
 
 type WandTab = 'job' | 'referral';
 
 const referralPrompts = [
   'Who can introduce me to a hiring manager?',
-  'Find mentors in product management',
-  'Who has connections at top AI companies?',
-  'Find warm intros to VCs or investors'
+  'Who could refer me for an internship?',
+  'Who works at a company I am targeting?',
+  'Who offered to help or mentor me?'
 ];
 
-interface WandScreenProps {
-  contacts: Contact[];
-  meetingLogs: MeetingLog[];
-  onOpenContact: (contact: Contact) => void;
+/** Keyword match used when the AI can't be reached. */
+function keywordSearch(query: string, contacts: Contact[]): NetworkSearchResult[] {
+  const tokens = query.toLowerCase().split(/\W+/).filter((token) => token.length > 2);
+  return contacts
+    .map((contact) => {
+      const haystack = [contact.name, contact.company, contact.role, contact.intentTag, contact.contextSnippet, ...contact.keyDetails]
+        .join(' ')
+        .toLowerCase();
+      const hits = tokens.filter((token) => haystack.includes(token));
+      return { contact, hits };
+    })
+    .filter((item) => item.hits.length > 0)
+    .sort((a, b) => b.hits.length - a.hits.length || b.contact.valueScore - a.contact.valueScore)
+    .slice(0, 5)
+    .map(({ contact, hits }) => ({
+      contact,
+      reason: `Matches “${hits.join('”, “')}” in what you captured.`,
+      suggestedAsk: `Ask ${contact.name.split(' ')[0]} whether they can help with: ${query}`
+    }));
 }
 
-export function WandScreen({ contacts, meetingLogs, onOpenContact }: WandScreenProps) {
+export function WandScreen() {
+  const navigation = useAppNavigation();
+  const onOpenContact = (contactId: string) => navigation.navigate('ContactDetail', { contactId });
+  const contacts = useGhostyStore((state) => state.contacts);
   const [activeTab, setActiveTab] = useState<WandTab>('job');
   const [jobQuery, setJobQuery] = useState('');
   const [referralQuery, setReferralQuery] = useState('');
   const [submittedQuery, setSubmittedQuery] = useState<string | null>(null);
+  const [results, setResults] = useState<NetworkSearchResult[]>([]);
+  const [answer, setAnswer] = useState('');
+  const [stats, setStats] = useState<AskResult['stats'] | null>(null);
   const [searching, setSearching] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const query = activeTab === 'job' ? jobQuery : referralQuery;
 
-  const results: NetworkSearchResult[] = useMemo(
-    () => (submittedQuery ? searchNetwork(submittedQuery, contacts, meetingLogs) : []),
-    [contacts, meetingLogs, submittedQuery]
-  );
-
-  const handleSearch = async () => {
-    const q = query.trim();
-    if (!q) return;
+  const runSearch = async (raw: string) => {
+    const q = raw.trim();
+    if (!q || searching) return;
+    // Results appear below the input; don't leave the keyboard covering them.
+    Keyboard.dismiss();
     setSearching(true);
-    // Small delay to show loading state
-    await new Promise((r) => setTimeout(r, 400));
+    setNotice(null);
+    setAnswer('');
+    setStats(null);
     setSubmittedQuery(q);
-    setSearching(false);
+    try {
+      const response = await askNetwork(q);
+      const byId = new Map(contacts.map((contact) => [contact.id, contact]));
+      setResults(
+        response.results.flatMap((match) => {
+          const contact = byId.get(match.contactId);
+          return contact
+            ? [{ contact, reason: match.reason, suggestedAsk: match.suggestedAsk, matchedBy: match.matchedBy }]
+            : [];
+        })
+      );
+      setAnswer(response.answer);
+      setStats(response.stats);
+    } catch (error) {
+      setResults(keywordSearch(q, contacts));
+      setNotice(
+        error instanceof AIError && error.code === 'offline'
+          ? 'Offline: showing keyword matches instead of AI matches.'
+          : 'AI search failed, so these are keyword matches.'
+      );
+    } finally {
+      setSearching(false);
+    }
   };
 
-  const handlePromptTap = async (prompt: string) => {
+  const handleSearch = () => runSearch(query);
+
+  const handlePromptTap = (prompt: string) => {
     setReferralQuery(prompt);
-    setSearching(true);
-    await new Promise((r) => setTimeout(r, 400));
-    setSubmittedQuery(prompt);
-    setSearching(false);
+    runSearch(prompt);
   };
+
+  if (contacts.length === 0) {
+    return (
+      <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <View style={styles.header}>
+          <View style={styles.wandIcon}>
+            <WandSparkles size={24} color={colors.black} />
+          </View>
+          <View style={styles.headerText}>
+            <Text style={styles.title}>Magic Wand Assist</Text>
+            <Text style={styles.subtitle}>Ask Ghosty who in your network can help.</Text>
+          </View>
+        </View>
+        <View style={styles.emptyBlock}>
+          <Text style={styles.emptyText}>
+            Your network is empty so far. Log conversations from Events and the Wand will search them for you.
+          </Text>
+        </View>
+      </ScrollView>
+    );
+  }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.wandIcon}>
@@ -81,7 +146,7 @@ export function WandScreen({ contacts, meetingLogs, onOpenContact }: WandScreenP
           onPress={() => { setActiveTab('job'); setSubmittedQuery(null); }}
         >
           <Text style={[styles.tabText, activeTab === 'job' && styles.tabTextActive]}>
-            Job Search
+            Ask Ghosty
           </Text>
         </Pressable>
         <Pressable
@@ -100,21 +165,22 @@ export function WandScreen({ contacts, meetingLogs, onOpenContact }: WandScreenP
           <View style={styles.iconCenter}>
             <WandSparkles size={28} color={colors.amber} />
           </View>
-          <Text style={styles.cardTitle}>Find contacts by job title</Text>
+          <Text style={styles.cardTitle}>Ask about anyone you met</Text>
           <Text style={styles.cardSubtitle}>
-            Search for specific roles or companies in your network
+            Ghosty searches everything you captured, by meaning as well as keywords.
           </Text>
           <View style={styles.inputRow}>
             <TextInput
               value={jobQuery}
               onChangeText={setJobQuery}
               style={styles.searchInput}
-              placeholder="e.g. Software Engineer, Amazon..."
+              placeholder="e.g. Who works on robotics?"
               placeholderTextColor={colors.textMuted}
               onSubmitEditing={handleSearch}
               returnKeyType="search"
+              testID="ask-input"
             />
-            <Pressable style={styles.searchButton} onPress={handleSearch}>
+            <Pressable style={styles.searchButton} onPress={handleSearch} accessibilityLabel="Ask" testID="ask-submit">
               {searching ? (
                 <ActivityIndicator size="small" color={colors.black} />
               ) : (
@@ -185,6 +251,20 @@ export function WandScreen({ contacts, meetingLogs, onOpenContact }: WandScreenP
         </View>
       )}
 
+      {!searching && notice && <Text style={styles.loadingText}>{notice}</Text>}
+
+      {!searching && submittedQuery && answer ? (
+        <View style={styles.answerCard} testID="ask-answer">
+          <Text style={styles.sectionLabel}>Ghosty’s answer</Text>
+          <Text style={styles.answerText}>{answer}</Text>
+          {stats && (
+            <Text style={styles.statsText}>
+              Searched {stats.contacts} contact{stats.contacts === 1 ? '' : 's'} in {(stats.totalMs / 1000).toFixed(1)} s
+            </Text>
+          )}
+        </View>
+      ) : null}
+
       {/* Results */}
       {!searching && submittedQuery && results.length > 0 && (
         <View style={styles.resultsBlock}>
@@ -193,7 +273,8 @@ export function WandScreen({ contacts, meetingLogs, onOpenContact }: WandScreenP
             <Pressable
               key={result.contact.id}
               style={styles.resultCard}
-              onPress={() => onOpenContact(result.contact)}
+              onPress={() => onOpenContact(result.contact.id)}
+              testID="ask-result"
             >
               <View style={styles.resultTop}>
                 <View style={styles.avatar}>
@@ -209,6 +290,15 @@ export function WandScreen({ contacts, meetingLogs, onOpenContact }: WandScreenP
               </View>
               <Text style={styles.reason}>{result.reason}</Text>
               <Text style={styles.ask}>{result.suggestedAsk}</Text>
+              {result.matchedBy && (
+                <Text style={styles.matchedBy}>
+                  {result.matchedBy === 'both'
+                    ? 'Matched by meaning and keywords'
+                    : result.matchedBy === 'keywords'
+                      ? 'Matched by keywords'
+                      : 'Matched by meaning'}
+                </Text>
+              )}
             </Pressable>
           ))}
         </View>
@@ -453,6 +543,32 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 20,
     fontWeight: '800'
+  },
+
+  answerCard: {
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.amberSoft,
+    padding: 16,
+    gap: 8
+  },
+  answerText: {
+    color: colors.text,
+    fontSize: 15,
+    lineHeight: 22,
+    fontWeight: '700'
+  },
+  statsText: {
+    color: colors.textMuted,
+    fontSize: 11,
+    fontWeight: '700'
+  },
+  matchedBy: {
+    color: colors.textMuted,
+    fontSize: 11,
+    fontWeight: '800',
+    textTransform: 'uppercase'
   },
 
   /* Empty */
